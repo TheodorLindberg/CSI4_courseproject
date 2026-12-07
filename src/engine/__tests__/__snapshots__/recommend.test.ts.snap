@@ -1,0 +1,114 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`demo personas aiko snapshot 1`] = `
+{
+  "excluded": [
+    "fashion-materials-technologies",
+    "sociology-for-fashion",
+    "fashion-design-laboratory-1",
+    "portfolio-digital-branding",
+    "digital-modelling-knitwear",
+    "fashion-design-studio",
+    "digital-fashion-experience-design",
+    "fashion-craft",
+  ],
+  "groups": [
+    {
+      "id": "start",
+      "items": [],
+    },
+    {
+      "id": "deeper",
+      "items": [
+        "design-for-branding-strategies 0.417",
+      ],
+    },
+    {
+      "id": "apply",
+      "items": [],
+    },
+    {
+      "id": "later",
+      "items": [
+        "fashion-retail-experience 0.583",
+      ],
+    },
+  ],
+}
+`;
+
+exports[`demo personas giulia snapshot 1`] = `
+{
+  "excluded": [
+    "fashion-materials-technologies",
+    "fashion-design-studio",
+    "fashion-retail-experience",
+    "fashion-craft",
+  ],
+  "groups": [
+    {
+      "id": "start",
+      "items": [
+        "sociology-for-fashion 0.436",
+        "fashion-design-laboratory-1 0.361",
+      ],
+    },
+    {
+      "id": "deeper",
+      "items": [
+        "design-for-branding-strategies 0.758",
+        "digital-fashion-experience-design 0.714",
+      ],
+    },
+    {
+      "id": "apply",
+      "items": [
+        "portfolio-digital-branding 0.814",
+        "digital-modelling-knitwear 0.592",
+      ],
+    },
+    {
+      "id": "later",
+      "items": [],
+    },
+  ],
+}
+`;
+
+exports[`demo personas marco snapshot 1`] = `
+{
+  "excluded": [
+    "fashion-materials-technologies",
+    "sociology-for-fashion",
+    "portfolio-digital-branding",
+    "digital-modelling-knitwear",
+    "digital-fashion-experience-design",
+    "design-for-branding-strategies",
+  ],
+  "groups": [
+    {
+      "id": "start",
+      "items": [
+        "fashion-design-laboratory-1 0.592",
+      ],
+    },
+    {
+      "id": "deeper",
+      "items": [],
+    },
+    {
+      "id": "apply",
+      "items": [
+        "fashion-retail-experience 0.483",
+      ],
+    },
+    {
+      "id": "later",
+      "items": [
+        "fashion-craft 0.8",
+        "fashion-design-studio 0.733",
+      ],
+    },
+  ],
+}
+`;

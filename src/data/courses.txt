@@ -1,0 +1,812 @@
+{
+  "macroSkill": "Fashion design and the fashion system",
+  "taxonomy": [
+    {
+      "id": "fashion_design",
+      "label": "Fashion & collection design",
+      "description": "Designing garments, accessories and collections; design process and studio work"
+    },
+    {
+      "id": "materials_textiles",
+      "label": "Materials, textiles & knitwear",
+      "description": "Fibres, yarns, fabrics, knit structures and production technologies"
+    },
+    {
+      "id": "digital_fashion",
+      "label": "Digital & 3D fashion",
+      "description": "3D/virtual modelling, digital pattern making, digital storytelling and interactive tools"
+    },
+    {
+      "id": "fashion_culture",
+      "label": "Fashion culture & society",
+      "description": "Sociology, theory and cultural meaning of fashion and the body"
+    },
+    {
+      "id": "branding_communication",
+      "label": "Branding & communication",
+      "description": "Brand strategy, visual communication, portfolio and self-promotion"
+    },
+    {
+      "id": "retail_experience",
+      "label": "Retail & customer experience",
+      "description": "Stores, shopping experience, merchandising and service systems"
+    },
+    {
+      "id": "sustainability_craft",
+      "label": "Sustainability & craft",
+      "description": "Sustainable/circular fashion, craftsmanship, making and prototyping"
+    }
+  ],
+  "courses": [
+    {
+      "id": "fashion-materials-technologies",
+      "isSample": false,
+      "title": "Fashion Materials and Technologies",
+      "code": "099829",
+      "degreeLevel": "BSc",
+      "school": "School of Design",
+      "programme": "Fashion Design (BSc, 1022)",
+      "track": "M1 - Design della moda 1",
+      "programmeYear": 2,
+      "semester": "1st semester",
+      "campus": "Milano Bovisa",
+      "credits": 9.0,
+      "courseType": "Integrated Course",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Longana Marco Luigi",
+        "Andena Luca",
+        "Soldati Maria Grazia"
+      ],
+      "modules": [
+        "099830 Materie plastiche (Andena Luca, 3 CFU)",
+        "099831 Fibre tessili (Longana Marco Luigi, 3 CFU)",
+        "099832 Tecnologie e cultura tessile (Soldati Maria Grazia, 3 CFU)"
+      ],
+      "teachingLanguage": "it",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 54.0,
+        "interactive": 24.0,
+        "assessed": 12.0,
+        "lab": 0.0,
+        "project": 0.0,
+        "supervisedTotal": 90.0,
+        "selfStudy": 135.0,
+        "total": 225.0
+      },
+      "prerequisitesText": "Non sono richiesti pre-requisiti per la frequenza dell'insegnamento.",
+      "shortDescription": "The course deals with natural and synthetic materials used for the production of textiles and fashion accessories for the modern industry. It is divided in three modules having polymeric materials, properties and technology of man-made fibres and textile design as major topics respectively.",
+      "learningOutcomes": [
+        "conosce i materiali polimerici, le proprietà e le tecnologie di produzione delle fibre",
+        "man-made e il design tessile e comprende i diversi campi di utilizzo;",
+        "sa applicare le conoscenze apprese operando scelte consapevoli in fase progettuale."
+      ],
+      "assessment": "Written exam mandatory, with midterm assessments",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1022&k_indir=M1&codDescr=099829&lang=EN&semestre=1&anno_corso=2&idItemOfferta=183806&idRiga=350481",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=881425&lang=EN",
+      "skillWeights": {
+        "fashion_design": 1,
+        "materials_textiles": 3,
+        "digital_fashion": 0,
+        "fashion_culture": 0,
+        "branding_communication": 0,
+        "retail_experience": 0,
+        "sustainability_craft": 1
+      },
+      "level": 1,
+      "technicalThreshold": 0,
+      "access": "unverified",
+      "practicalShare": 0.27,
+      "practicalOrientation": "mixed",
+      "workloadClass": "medium",
+      "buildsOn": [],
+      "tags": [
+        "materials",
+        "textiles",
+        "fibres",
+        "polymers",
+        "textile design"
+      ],
+      "notes": "Theory-heavy; in-itinere tests per module.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "sociology-for-fashion",
+      "isSample": false,
+      "title": "Sociology for Fashion",
+      "code": "054720",
+      "degreeLevel": "BSc",
+      "school": "School of Design",
+      "programme": "Fashion Design (BSc, 1022)",
+      "track": "M2 - Design della moda 2",
+      "programmeYear": 2,
+      "semester": "2nd semester",
+      "campus": "Milano Bovisa",
+      "credits": 6.0,
+      "courseType": "Mono-Disciplinary Course",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Volonte' Paolo Gaetano"
+      ],
+      "modules": [],
+      "teachingLanguage": "it",
+      "examInEnglishPossible": null,
+      "hours": {
+        "lecture": 50.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 0.0,
+        "project": 0.0,
+        "supervisedTotal": 50.0,
+        "selfStudy": 100.0,
+        "total": 150.0
+      },
+      "prerequisitesText": "Nessun pre-requisito richiesto per la frequenza di questo insegnamento",
+      "shortDescription": "The course introduces to the understanding of the main social mechanisms that rule the phenomenon of fashion as a whole. It consists of two parts: lectures on the fundamental concepts of sociology, then lectures and exercises on the specific issue of fashion, including the resistance of the fashion world to the inclusion of plus-size.",
+      "learningOutcomes": [
+        "conosce e comprende i fenomi sociali della moda, con particolare attenzione alla centralità dell’utente nel processo progettuale;",
+        "sa applicare le metodologie e strumenti appresi per impostare, in sintonia con gli obiettivi di una specifica richiesta di progetto, un processo di ricerca a supporto dei processi progettuali;",
+        "in autonomia sa valutare criticamente un contesto di applicazione progettuale ed è capace di restituire le analisi effettuate."
+      ],
+      "assessment": "Written exam optional (student's choice), with midterm assessments; Oral exam mandatory",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1022&k_indir=M2&codDescr=054720&lang=EN&semestre=2&anno_corso=2&idItemOfferta=183717&idRiga=350346",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880890&lang=EN",
+      "skillWeights": {
+        "fashion_design": 0,
+        "materials_textiles": 0,
+        "digital_fashion": 0,
+        "fashion_culture": 3,
+        "branding_communication": 1,
+        "retail_experience": 0,
+        "sustainability_craft": 0
+      },
+      "level": 1,
+      "technicalThreshold": 0,
+      "access": "unverified",
+      "practicalShare": 0.0,
+      "practicalOrientation": "theory",
+      "workloadClass": "light",
+      "buildsOn": [],
+      "tags": [
+        "sociology",
+        "fashion theory",
+        "body",
+        "inclusivity",
+        "plus-size"
+      ],
+      "notes": "Pure lecture course; oral exam. Good entry point for non-designers.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "fashion-design-laboratory-1",
+      "isSample": false,
+      "title": "Fashion Design Laboratory 1",
+      "code": "063203",
+      "degreeLevel": "BSc",
+      "school": "School of Design",
+      "programme": "Fashion Design (BSc, 1022)",
+      "track": "M2 - Design della moda 2",
+      "programmeYear": 1,
+      "semester": "2nd semester",
+      "campus": "Milano Bovisa",
+      "credits": 12.0,
+      "courseType": "Laboratory",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Cappellieri Alba",
+        "Canonico Alessandra",
+        "Mugnai Barbara"
+      ],
+      "modules": [
+        "062396 Elementi di progettazione (Canonico Alessandra, 6 CFU)",
+        "062397 Elementi di progettazione (int. di) (Mugnai Barbara, 3 CFU)",
+        "062156 Seminari di design (Cappellieri Alba, 3 CFU)"
+      ],
+      "teachingLanguage": "it",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 35.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 18.0,
+        "project": 67.0,
+        "supervisedTotal": 120.0,
+        "selfStudy": 180.0,
+        "total": 300.0
+      },
+      "prerequisitesText": "Non sono richiesti pre-requisiti per la frequenza dell'insegnamento.",
+      "shortDescription": "The laboratory constitutes the first specifically design experience encountered by the student in his or her course of studies. The course aims to set up the skills to frame the problem context in terms of design opportunities, constraints, possibilities, selection and prioritization; to analyze the user-product interaction from the choice phase through the use phase to product disposal; to analyze artifacts and artifact systems in their formal, structural, functional, typological, morphological, relational, ergonomic [text truncated on the official page]",
+      "learningOutcomes": [
+        "conosce e comprende le ragioni della forma, gli ambiti progettuali di riferimento e le richieste della committenza;",
+        "sa agire all’interno di un set di vincoli dati per individuare percorsi progettuali;",
+        "in autonomia e in gruppo opera e comunica le scelte effettuate per visualizzare le idee e comunicare il progetto, sviluppando attitudini alla negoziazione, al teambuilding,all'assunzione di leadership e alla gestione del conflitto"
+      ],
+      "assessment": "Project(s) / Assignment(s) mandatory, group work, with periodic reviews, with final presentation/discussion",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1022&k_indir=M2&codDescr=063203&lang=EN&semestre=2&anno_corso=1&idItemOfferta=183708&idRiga=350336",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=881047&lang=EN",
+      "skillWeights": {
+        "fashion_design": 3,
+        "materials_textiles": 1,
+        "digital_fashion": 0,
+        "fashion_culture": 0,
+        "branding_communication": 1,
+        "retail_experience": 0,
+        "sustainability_craft": 1
+      },
+      "level": 1,
+      "technicalThreshold": 0,
+      "access": "programme_only",
+      "practicalShare": 0.71,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "medium",
+      "buildsOn": [],
+      "tags": [
+        "design basics",
+        "studio",
+        "group project",
+        "first-year"
+      ],
+      "notes": "First design studio of the BSc. Continuous attendance expected.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "portfolio-digital-branding",
+      "isSample": false,
+      "title": "Portfolio & Digital Branding",
+      "code": "052643",
+      "degreeLevel": "BSc",
+      "school": "School of Design",
+      "programme": "Fashion Design (BSc, 1022)",
+      "track": "M3 - Design della moda 3",
+      "programmeYear": 3,
+      "semester": "2nd semester",
+      "campus": "Milano Bovisa",
+      "credits": 6.0,
+      "courseType": "Mono-Disciplinary Course",
+      "format": "curricular",
+      "innovativeTeaching": "6.0 CFU - Soft Skills",
+      "lecturers": [
+        "Marino Laura"
+      ],
+      "modules": [],
+      "teachingLanguage": "it",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 20.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 0.0,
+        "project": 30.0,
+        "supervisedTotal": 50.0,
+        "selfStudy": 100.0,
+        "total": 150.0
+      },
+      "prerequisitesText": "Si suggerisce l'inserimento dell'insegnamento nel Piano degli Studi agli studenti che abbiano già frequentato il Laboratorio di Sintesi Finale.",
+      "shortDescription": "The aim of the course is to provide technical skills to create professional portfolios and self-promotion methods for students that have almost finished their training programme. This course enhances the soft skills of the student by a self-assessment, and in the presentation of the work.",
+      "learningOutcomes": [
+        "conosce tecniche e strumenti grafici per la realizzazione di portfoli;",
+        "sa utilizzare le tecniche e gli strumenti appresi per autopromuoversi;",
+        "in autonomia, opera e comunica le scelte progettuali effettuate per visualizzare le idee e comunicare i progetti, sviluppando abilità comunicative e capacità di giudizio verso il proprio operato."
+      ],
+      "assessment": "Project(s) / Assignment(s) mandatory, individual, with periodic reviews, without final presentation/discussion",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1022&k_indir=M3&codDescr=052643&lang=EN&semestre=2&anno_corso=3&idItemOfferta=184001&idRiga=351225",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880808&lang=EN",
+      "skillWeights": {
+        "fashion_design": 1,
+        "materials_textiles": 0,
+        "digital_fashion": 1,
+        "fashion_culture": 0,
+        "branding_communication": 3,
+        "retail_experience": 0,
+        "sustainability_craft": 0
+      },
+      "level": 2,
+      "technicalThreshold": 1,
+      "access": "unverified",
+      "practicalShare": 0.6,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "light",
+      "buildsOn": [
+        "fashion-design-laboratory-1"
+      ],
+      "tags": [
+        "portfolio",
+        "self-promotion",
+        "soft skills",
+        "graphic tools"
+      ],
+      "notes": "Official syllabus suggests taking it after the final synthesis studio (Laboratorio di Sintesi Finale), which is not in this catalogue.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "digital-modelling-knitwear",
+      "isSample": false,
+      "title": "Digital Modelling for Knitwear",
+      "code": "052635",
+      "degreeLevel": "BSc",
+      "school": "School of Design",
+      "programme": "Fashion Design (BSc, 1022)",
+      "track": "M1 - Design della moda 1",
+      "programmeYear": 3,
+      "semester": "2nd semester",
+      "campus": "Milano Bovisa",
+      "credits": 6.0,
+      "courseType": "Integrated Course",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Fumagalli Michele",
+        "Motta Martina"
+      ],
+      "modules": [
+        "052636 Modellazione digitale per il knitwear (Fumagalli Michele, 4 CFU)",
+        "052637 Modellazione digitale per il knitwear (int. di) (Motta Martina, 2 CFU)"
+      ],
+      "teachingLanguage": "it",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 12.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 38.0,
+        "project": 0.0,
+        "supervisedTotal": 50.0,
+        "selfStudy": 100.0,
+        "total": 150.0
+      },
+      "prerequisitesText": "Nessun pre-requisito richiesto per la frequenza di questo insegnamento",
+      "shortDescription": "The aim of the course is to promote the knowledge of 3D design software in the field of fashion design with particular attention to the representation of knitwear items.",
+      "learningOutcomes": [
+        "conoscerà i software utilizzati per la progettazione 3D del prodotto moda e ne comprenderà le potenzialità di utilizzo;",
+        "sa utilizzare lo strumento più idoneo alla rappresentazione del prodotto moda, accessorio e dei capi in maglieria;",
+        "in autonomia opera scelte di rappresentazione e comunicative."
+      ],
+      "assessment": "Written exam mandatory, without midterm assessments; Continuous assessment conditional (professor’s choice)",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1022&k_indir=M1&codDescr=052635&lang=EN&semestre=2&anno_corso=3&idItemOfferta=183811&idRiga=350487",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880864&lang=EN",
+      "skillWeights": {
+        "fashion_design": 1,
+        "materials_textiles": 2,
+        "digital_fashion": 3,
+        "fashion_culture": 0,
+        "branding_communication": 0,
+        "retail_experience": 0,
+        "sustainability_craft": 0
+      },
+      "level": 2,
+      "technicalThreshold": 1,
+      "access": "unverified",
+      "practicalShare": 0.76,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "light",
+      "buildsOn": [
+        "fashion-materials-technologies"
+      ],
+      "tags": [
+        "knitwear",
+        "3D",
+        "Shima Seiki",
+        "digital modelling"
+      ],
+      "notes": "Final project: programming knitted panels on Shima Seiki software/machine.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "fashion-design-studio",
+      "isSample": false,
+      "title": "Fashion Design Studio",
+      "code": "055934",
+      "degreeLevel": "MSc",
+      "school": "School of Design",
+      "programme": "Design for the Fashion System (MSc, 1025)",
+      "track": "M_1 - Fashion 1",
+      "programmeYear": 1,
+      "semester": "1st semester",
+      "campus": "Milano Bovisa",
+      "credits": 15.0,
+      "courseType": "Laboratory",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Streltsina Ekaterina",
+        "Ughetti Stefano",
+        "Carulli Marina",
+        "Casciani Daria"
+      ],
+      "modules": [
+        "058087 Fashion design project (Ughetti Stefano, 4 CFU)",
+        "098346 Digital modelling (Carulli Marina, 3 CFU)",
+        "064812 Pattern development 1 (Streltsina Ekaterina, 2 CFU)",
+        "064813 Pattern development 2 (Streltsina Ekaterina, 3 CFU)",
+        "064814 Fashion-tech design studio (Casciani Daria, 3 CFU)"
+      ],
+      "teachingLanguage": "en",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 42.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 24.0,
+        "project": 84.0,
+        "supervisedTotal": 150.0,
+        "selfStudy": 225.0,
+        "total": 375.0
+      },
+      "prerequisitesText": null,
+      "shortDescription": "In the Fashion Design Studio course the students will design a collection as a workgroup (design studio) and tailor an outfit as single work (fashion designer), considering design collection for both menswear and womenswear, pattern making (also digital), tailoring of the items of the collection, visual communication.",
+      "learningOutcomes": [
+        "By the end of the course, students will acquire a comprehensive and future-oriented set of competencies for designing and prototyping wearable systems for post-growth and minimal living scenarios. They will be able to integrate sustainability, technological innovation, craftsmanship, and user-centred design into coherent fashion systems.",
+        "Understanding future scenarios based on post-ownership lifestyles, systemic decluttering, portable living, and essential consumption, translating these socio-cultural transformations into innovative fashion concepts.",
+        "Ability to conduct advanced research on materials and textiles, evaluating technical performance, environmental impact, provenance, durability, repairability, recyclability, and suitability for multifunctional garments.",
+        "Ability to design and develop capsule collections conceived as integrated wearable systems rather than isolated garments, balancing multifunctionality, modularity, adaptability, and aesthetic coherence.",
+        "Proficiency in applying advanced digital design and manufacturing technologies, to support both design development and production, including digital patternmaking, 3D modelling, simulation, and rendering, digital fabrication such as digital printing, digital cutting, and lasercutting, compared to physical prototyping.",
+        "Ability and critical reflection in integrating advanced technologies with traditional tailoring knowledge, craftsmanship, material culture, and tacit expertise, understanding technology as an enhancer rather than a replacement of human know-how.",
+        "Capacity to apply sustainability as a structural set of design principles throughout the entire product life cycle, from the creation of the collection and volumetric construction of garments considering durability, transformability, repairability, adaptability, circularity, and in the selection of textile through a responsible resource management.",
+        "Ability to critically communicate future-oriented fashion concepts through visual narratives, scenario building, prototyping, and professional design documentation."
+      ],
+      "assessment": "Written exam mandatory, without midterm assessments; Oral exam mandatory; Project(s) / Assignment(s) mandatory, group work, with periodic reviews, with final presentation/discussion",
+      "software": "ADOBE Illustrator CC, ADOBE Photoshop CC, Clo3D, KeyShot Studio, MCNEEL Rhinoceros",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1025&k_indir=M_1&codDescr=055934&lang=EN&semestre=1&anno_corso=1&idItemOfferta=183651&idRiga=350237",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880472&lang=EN",
+      "skillWeights": {
+        "fashion_design": 3,
+        "materials_textiles": 2,
+        "digital_fashion": 2,
+        "fashion_culture": 0,
+        "branding_communication": 1,
+        "retail_experience": 0,
+        "sustainability_craft": 2
+      },
+      "level": 2,
+      "technicalThreshold": 2,
+      "access": "programme_only",
+      "practicalShare": 0.72,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "heavy",
+      "buildsOn": [
+        "fashion-design-laboratory-1"
+      ],
+      "tags": [
+        "collection",
+        "pattern making",
+        "fashion-tech",
+        "Clo3D",
+        "sustainability"
+      ],
+      "notes": "Min. 80% attendance; Fashion Lab work mandatory.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "digital-fashion-experience-design",
+      "isSample": false,
+      "title": "Digital Fashion Experience Design",
+      "code": "059369",
+      "degreeLevel": "MSc",
+      "school": "School of Design",
+      "programme": "Design for the Fashion System (MSc, 1025)",
+      "track": "M_1 - Fashion 1",
+      "programmeYear": 2,
+      "semester": "1st semester",
+      "campus": "Milano Bovisa",
+      "credits": 6.0,
+      "courseType": "Integrated Course",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "Ibrahimi Erisa",
+        "Carulli Marina"
+      ],
+      "modules": [
+        "058156 Virtual modeling (Carulli Marina, 3 CFU)",
+        "054883 Advanced interactive narratives (Ibrahimi Erisa, 3 CFU)"
+      ],
+      "teachingLanguage": "en",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 26.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 19.0,
+        "project": 5.0,
+        "supervisedTotal": 50.0,
+        "selfStudy": 100.0,
+        "total": 150.0
+      },
+      "prerequisitesText": null,
+      "shortDescription": "The course will introduce students to various methods and tools useful for design representation and presentation during the fashion product development process. The Virtual Modeling module covers the digital representation of garments and accessories; the Digital Interactive Narratives module explores digital storytelling and interactive experiences in the fashion industry.",
+      "learningOutcomes": [
+        "By combining their expertise in virtual modeling with the ability to create captivating narratives and engaging interactive content, students will be well-equipped to thrive in the evolving landscape of fashion product development and digitalization."
+      ],
+      "assessment": "Written exam mandatory, with midterm assessments",
+      "software": "ADOBE Illustrator CC, ADOBE Photoshop CC, Clo3D, KeyShot Studio, MCNEEL Rhinoceros",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1025&k_indir=M_1&codDescr=059369&lang=EN&semestre=1&anno_corso=2&idItemOfferta=183657&idRiga=350243",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880406&lang=EN",
+      "skillWeights": {
+        "fashion_design": 1,
+        "materials_textiles": 0,
+        "digital_fashion": 3,
+        "fashion_culture": 0,
+        "branding_communication": 2,
+        "retail_experience": 0,
+        "sustainability_craft": 0
+      },
+      "level": 3,
+      "technicalThreshold": 1,
+      "access": "unverified",
+      "practicalShare": 0.48,
+      "practicalOrientation": "mixed",
+      "workloadClass": "light",
+      "buildsOn": [
+        "digital-modelling-knitwear"
+      ],
+      "tags": [
+        "virtual modelling",
+        "storytelling",
+        "interactive",
+        "Clo3D",
+        "KeyShot"
+      ],
+      "notes": "75% attendance for in-progress tests path.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "fashion-retail-experience",
+      "isSample": false,
+      "title": "Fashion Retail Experience",
+      "code": "056128",
+      "degreeLevel": "MSc",
+      "school": "School of Design",
+      "programme": "Design for the Fashion System (MSc, 1025)",
+      "track": "M_1 - Fashion 1",
+      "programmeYear": 1,
+      "semester": "2nd semester",
+      "campus": "Milano Bovisa",
+      "credits": 15.0,
+      "courseType": "Laboratory",
+      "format": "curricular",
+      "innovativeTeaching": "2.0 CFU - MOOC",
+      "lecturers": [
+        "Spagnoli Alessandra",
+        "Iannilli Valeria Maria",
+        "Fabro Cardoso Gabriela",
+        "Ormas Eugenio"
+      ],
+      "modules": [
+        "098477 Retail design studio 1 (Spagnoli Alessandra, 6 CFU)",
+        "098478 Retail design studio 2 (Ormas Eugenio, 3 CFU)",
+        "056129 Retail design studio 3 (Iannilli Valeria Maria, 4 CFU)",
+        "056130 Retail design studio 4 (Fabro Cardoso Gabriela, 2 CFU)"
+      ],
+      "teachingLanguage": "en",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 45.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 23.0,
+        "project": 83.0,
+        "supervisedTotal": 151.0,
+        "selfStudy": 224.0,
+        "total": 375.0
+      },
+      "prerequisitesText": "There are no pre-requisites for attendance.",
+      "shortDescription": "The course faces the themes on fashion system-product, representation and display systems, as well as those on territorial systems in which the project is set up. Skills in the fashion retail sector, above all in relation to shopping experience, in relations and emotive exchanges between companies and the reference public.",
+      "learningOutcomes": [
+        "know and understand the processes, methods and instruments for interpreting, in a critical manner, the themes of the project tied to the shopping experience, in relations and in emotive exchanges between companies and the reference public;",
+        "can elaborate a project with particular attention on the fashion design and merchandising aspects;",
+        "autonomously and in group, operate and communicate the design choices made, developing attitudes for negotiation, team building, leadership and conflict handling"
+      ],
+      "assessment": "Project(s) / Assignment(s) mandatory, group work, with periodic reviews, with final presentation/discussion",
+      "software": "ADOBE Acrobat Reader DC, ADOBE Creative Cloud, ADOBE Illustrator CC, ADOBE Indesign CC, ADOBE Photoshop CC",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1025&k_indir=M_1&codDescr=056128&lang=EN&semestre=2&anno_corso=1&idItemOfferta=183652&idRiga=350238",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880453&lang=EN",
+      "skillWeights": {
+        "fashion_design": 1,
+        "materials_textiles": 0,
+        "digital_fashion": 0,
+        "fashion_culture": 0,
+        "branding_communication": 2,
+        "retail_experience": 3,
+        "sustainability_craft": 1
+      },
+      "level": 2,
+      "technicalThreshold": 1,
+      "access": "programme_only",
+      "practicalShare": 0.7,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "heavy",
+      "buildsOn": [
+        "design-for-branding-strategies"
+      ],
+      "tags": [
+        "retail",
+        "shopping experience",
+        "service design",
+        "merchandising",
+        "circularity"
+      ],
+      "notes": "Team project with weekly reviews.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "design-for-branding-strategies",
+      "isSample": false,
+      "title": "Design for Branding Strategies",
+      "code": "063170",
+      "degreeLevel": "MSc",
+      "school": "School of Design",
+      "programme": "Design for the Fashion System (MSc, 1025)",
+      "track": "M_2 - Fashion 2",
+      "programmeYear": 1,
+      "semester": "1st semester",
+      "campus": "Milano Bovisa",
+      "credits": 6.0,
+      "courseType": "Mono-Disciplinary Course",
+      "format": "curricular",
+      "innovativeTeaching": "2.0 CFU - MOOC",
+      "lecturers": [
+        "Bertola Paola"
+      ],
+      "modules": [],
+      "teachingLanguage": "en",
+      "examInEnglishPossible": true,
+      "hours": {
+        "lecture": 50.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 0.0,
+        "project": 0.0,
+        "supervisedTotal": 50.0,
+        "selfStudy": 100.0,
+        "total": 150.0
+      },
+      "prerequisitesText": null,
+      "shortDescription": "This course explores branding as a strategic, cultural, and aesthetic process, with a focus on the translation of intangible brand values into tangible brand expressions. Through a mix of theory, semiotics, and design-driven practice, students analyze brand identity and develop branding strategies across communication, product, and retail. (From the syllabus goals; the programme page has no description.)",
+      "learningOutcomes": [
+        "Understand the theoretical foundations of brand and communication management.",
+        "Decode and define brand identity through strategic, cultural, and design perspectives.",
+        "Explore the impact of digital transformation and customization on branding.",
+        "Translate brand values into communication, product, and retail strategies.",
+        "Apply branding frameworks to real-world cases.",
+        "Collaborate in diverse teams on design-driven assignments.",
+        "Apply analytical skills to decode brand identity and aesthetics.",
+        "Integrate creative and managerial competencies across brand strategies.",
+        "Plan and coordinate branding strategies for products, services, and communications.",
+        "Work effectively in multicultural teams and lead discussions on branding topics.",
+        "Evaluate the impact of cultural, technological, and ethical factors on branding."
+      ],
+      "assessment": "Written exam mandatory, without midterm assessments; Oral exam mandatory; Project(s) / Assignment(s) mandatory, group work, with periodic reviews, with final presentation/discussion",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1025&k_indir=M_2&codDescr=063170&lang=EN&semestre=1&anno_corso=1&idItemOfferta=184004&idRiga=351228",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880343&lang=EN",
+      "skillWeights": {
+        "fashion_design": 0,
+        "materials_textiles": 0,
+        "digital_fashion": 0,
+        "fashion_culture": 1,
+        "branding_communication": 3,
+        "retail_experience": 1,
+        "sustainability_craft": 0
+      },
+      "level": 2,
+      "technicalThreshold": 0,
+      "access": "unverified",
+      "practicalShare": 0.0,
+      "practicalOrientation": "theory",
+      "workloadClass": "light",
+      "buildsOn": [],
+      "tags": [
+        "branding",
+        "semiotics",
+        "brand identity",
+        "storytelling",
+        "MOOC"
+      ],
+      "notes": "Includes MOOC \"Content Branding and Digital Storytelling for CCIs\".",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    },
+    {
+      "id": "fashion-craft",
+      "isSample": false,
+      "title": "Design for the Fashion System - Fashion Craft",
+      "code": "063173",
+      "degreeLevel": "MSc",
+      "school": "School of Design",
+      "programme": "Design for the Fashion System (MSc, 1025)",
+      "track": "*** - Non diversificato",
+      "programmeYear": 2,
+      "semester": "1st semester",
+      "campus": "Milano Bovisa",
+      "credits": 18.0,
+      "courseType": "Laboratory",
+      "format": "curricular",
+      "innovativeTeaching": null,
+      "lecturers": [
+        "D'Itria Erminia",
+        "Avetikyan Arman",
+        "Conti Giovanni Maria",
+        "Barale Alice",
+        "Casciani Daria",
+        "Didero Rachele"
+      ],
+      "modules": [
+        "056217 Design for the fashion system (Conti Giovanni Maria, 3 CFU)",
+        "058157 Theories and practice for sustainable fashion (D'Itria Erminia, 3 CFU)",
+        "056466 Advanced manufacturing for sustainable fashion (Casciani Daria, 3 CFU)",
+        "059641 Digital transformation in contemporary arts (Barale Alice, 3 CFU)",
+        "059375 Design for the system - workshop 1 (Avetikyan Arman, 3 CFU)",
+        "059376 Design for the system - workshop 2 (Didero Rachele, 3 CFU)"
+      ],
+      "teachingLanguage": "en",
+      "examInEnglishPossible": null,
+      "hours": {
+        "lecture": 54.0,
+        "interactive": 0.0,
+        "assessed": 0.0,
+        "lab": 27.0,
+        "project": 99.0,
+        "supervisedTotal": 180.0,
+        "selfStudy": 270.0,
+        "total": 450.0
+      },
+      "prerequisitesText": null,
+      "shortDescription": "Knitting as a cross-disciplinary design paradigm: material- and technique-driven experimentation to create prototypes and systems that extend beyond fashion into wearables, products, interiors and spatial environments, integrating manual craft, digital tools and sustainable strategies. (From the syllabus; the programme page has no description.)",
+      "learningOutcomes": [
+        "Knitting as a cross-disciplinary design paradigm: material- and technique-driven experimentation to create prototypes and systems that extend beyond fashion into wearables, products, interiors, and spatial environments.",
+        "Explore how fibers, stitch structures and fabrication methods shape performance and behavior; integrate manual craft, digital tools and sustainable strategies to design and prototype innovative knitted solutions.",
+        "Develop hands-on and computational skills to produce, evaluate and communicate hybrid knitted designs, working collaboratively across disciplines."
+      ],
+      "assessment": "Project(s) / Assignment(s) mandatory, group work, with periodic reviews, with final presentation/discussion",
+      "software": "No software required (per syllabus)",
+      "officialUrl": "https://onlineservices.polimi.it/manifesti/manifesti/controller/ManifestoPublic.do?EVN_DETTAGLIO_RIGA_MANIFESTO=evento&aa=2026&k_cf=19&k_corso_la=1025&k_indir=***&codDescr=063173&lang=EN&semestre=1&anno_corso=2&idItemOfferta=183925&idRiga=350896",
+      "syllabusUrl": "https://aunicalogin.polimi.it/aunicalogin/getservizio.xml?id_servizio=178&c_classe=880357&lang=EN",
+      "skillWeights": {
+        "fashion_design": 2,
+        "materials_textiles": 3,
+        "digital_fashion": 1,
+        "fashion_culture": 0,
+        "branding_communication": 0,
+        "retail_experience": 0,
+        "sustainability_craft": 3
+      },
+      "level": 3,
+      "technicalThreshold": 2,
+      "access": "programme_only",
+      "practicalShare": 0.7,
+      "practicalOrientation": "hands_on",
+      "workloadClass": "heavy",
+      "buildsOn": [
+        "fashion-materials-technologies",
+        "fashion-design-studio"
+      ],
+      "tags": [
+        "knitwear",
+        "craft",
+        "sustainable fashion",
+        "prototyping",
+        "advanced manufacturing"
+      ],
+      "notes": "Largest course (18 CFU). Interdisciplinary groups.",
+      "academicYear": "2026/27",
+      "retrievedOn": "2026-11-24"
+    }
+  ]
+}

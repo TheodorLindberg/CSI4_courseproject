@@ -1,0 +1,50 @@
+[
+  {
+    "id": "giulia",
+    "name": "Giulia",
+    "summary": "MSc Communication Design, no fashion studio experience, wants to learn fashion branding. Little time, Italian is fine.",
+    "answers": {
+      "goals": { "branding_communication": "high", "digital_fashion": "medium" },
+      "school": "design_other",
+      "degreeLevel": "MSc",
+      "designExperience": "some",
+      "digitalSkills": "strong",
+      "orientation": "any",
+      "time": "light",
+      "language": "it_ok",
+      "strictAccess": false
+    }
+  },
+  {
+    "id": "marco",
+    "name": "Marco",
+    "summary": "BSc Fashion Design, year 2. Wants materials and sustainable craft, prefers hands-on, has plenty of time. Only courses he can surely access.",
+    "answers": {
+      "goals": { "materials_textiles": "high", "sustainability_craft": "high" },
+      "school": "fashion",
+      "degreeLevel": "BSc",
+      "designExperience": "some",
+      "digitalSkills": "some",
+      "orientation": "hands_on",
+      "time": "heavy",
+      "language": "it_ok",
+      "strictAccess": true
+    }
+  },
+  {
+    "id": "aiko",
+    "name": "Aiko",
+    "summary": "Exchange MSc student in Management, no design background. Curious about fashion culture and retail. English only, medium time.",
+    "answers": {
+      "goals": { "retail_experience": "high", "fashion_culture": "medium" },
+      "school": "management",
+      "degreeLevel": "MSc",
+      "designExperience": "none",
+      "digitalSkills": "none",
+      "orientation": "any",
+      "time": "medium",
+      "language": "en_only",
+      "strictAccess": false
+    }
+  }
+]
