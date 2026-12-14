@@ -228,6 +228,7 @@ npm run review            # = python3 admin/server.py, then open http://localhos
 | **Courses** | Edit every field of a course, grouped as official facts, hours, ratings and other interpretations. Mark each fact as verified / interpreted / not found. Open the official page and syllabus. Add a new course. |
 | **Ratings matrix** | All courses × all skills on one screen (0–3), plus level, technical threshold and access. The bottom row shows coverage per skill. |
 | **Review progress** | Review status per course (todo / needs changes / reviewed), reviewer, date and comment, plus how many facts are verified. |
+| **Skills** | Rename the 7 skill areas and edit their descriptions (the hint under each goal in the questionnaire), and the overall skill area name. Shows how many courses build each skill strongly. Ids stay fixed because they link to the `w_<id>` rating columns and persona goals; add or remove a skill in Excel. |
 | **Personas** | Edit the demo students (answers and 1–3 goals), add or remove them. |
 | **Preview & checks** | Runs the app's real recommender on your **unsaved** edits and shows each persona's playlist, with ▲▼ / NEW marking changes from the saved data. "Run all checks" runs the test suite on the saved files. |
 

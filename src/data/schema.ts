@@ -39,7 +39,6 @@ export const CourseSchema = z.object({
   shortDescription: z.string(),
   learningOutcomes: z.array(z.string()),
   assessment: z.string().nullable(),
-  software: z.string().nullable(),
   officialUrl: z.string().url(),
   syllabusUrl: z.string().url().nullable(),
   // --- team interpretations ---

@@ -113,7 +113,8 @@
 'use strict';
 // ------------------------------------------------------------------ state
 let S = null;                 // server state
-let edits = { courses: {}, verification: {} };
+const emptyEdits = () => ({ courses: {}, verification: {}, taxonomy: {}, macroSkill: null });
+let edits = emptyEdits();
 let personas = null;          // working copy
 let personasDirty = false;
 let newRows = [];             // rows added in this session
@@ -189,6 +190,17 @@ function setVer(row, f, v) {
   if (!Object.keys(edits.verification[row]).length) delete edits.verification[row];
   updateStatus();
 }
+// skills with unsaved name/description edits applied
+const skills = () => S.taxonomy.map((t) => ({ ...t, ...(edits.taxonomy[t.id] || {}) }));
+const skillById = (id) => skills().find((t) => t.id === id);
+const macroSkill = () => (edits.macroSkill !== null ? edits.macroSkill : S.macroSkill);
+function setSkill(id, key, v) {
+  const orig = S.taxonomy.find((t) => t.id === id)[key] || '';
+  const e = (edits.taxonomy[id] = edits.taxonomy[id] || {});
+  if (v === orig) delete e[key]; else e[key] = v;
+  if (!Object.keys(e).length) delete edits.taxonomy[id];
+  updateStatus();
+}
 function allRows() {
   return [...S.courses.map((c) => c.row), ...newRows];
 }
@@ -196,6 +208,8 @@ function changeCount() {
   let n = 0;
   for (const r of Object.values(edits.courses)) n += Object.keys(r).length;
   for (const r of Object.values(edits.verification)) n += Object.keys(r).length;
+  for (const r of Object.values(edits.taxonomy)) n += Object.keys(r).length;
+  if (edits.macroSkill !== null) n++;
   return n + (personasDirty ? 1 : 0);
 }
 const dirty = () => changeCount() > 0;
@@ -234,14 +248,14 @@ async function api(path, body) {
   return data;
 }
 function payloadEdits() {
-  return { courses: edits.courses, verification: edits.verification };
+  return { courses: edits.courses, verification: edits.verification, taxonomy: edits.taxonomy, macroSkill: edits.macroSkill };
 }
 const today = () => new Date().toISOString().slice(0, 10);
 
 // ------------------------------------------------------------------ load / save
 async function load() {
   S = await api('/api/state');
-  edits = { courses: {}, verification: {} };
+  edits = emptyEdits();
   personas = structuredClone(S.personas);
   personasDirty = false;
   newRows = [];
@@ -259,7 +273,7 @@ async function save() {
       banner('err', 'Not saved. Fix these first:', res.errors);
     } else {
       S = res.state;
-      edits = { courses: {}, verification: {} };
+      edits = emptyEdits();
       personas = structuredClone(S.personas);
       personasDirty = false;
       newRows = [];
@@ -301,6 +315,7 @@ const TABS = [
   ['courses', 'Courses'],
   ['ratings', 'Ratings matrix'],
   ['review', 'Review progress'],
+  ['skills', 'Skills'],
   ['personas', 'Personas'],
   ['preview', 'Preview & checks'],
 ];
@@ -309,7 +324,7 @@ function render() {
     ...TABS.map(([id, label]) => h('button', { class: tab === id ? 'on' : '', onclick: () => { tab = id; render(); } }, label)),
   );
   const view = document.getElementById('view');
-  const fn = { courses: viewCourses, ratings: viewRatings, review: viewReview, personas: viewPersonas, preview: viewPreview }[tab];
+  const fn = { courses: viewCourses, ratings: viewRatings, review: viewReview, skills: viewSkills, personas: viewPersonas, preview: viewPreview }[tab];
   view.replaceChildren(fn());
   renderBanners();
   updateStatus();
@@ -436,7 +451,7 @@ function verPicker(row, f, label) {
   return h('div', { class: 'row', style: 'margin-top:8px' }, h('span', { class: 'muted' }, label), h('span', { style: 'width:140px' }, verSelect(row, f)));
 }
 function weightPicker(row, c) {
-  const skill = S.taxonomy.find((t) => 'w_' + t.id === c.name);
+  const skill = skillById(c.name.slice(2));
   const cur = Number(val(row, c.name) || 0);
   return h('div', { class: 'field' },
     h('label', {}, skill ? skill.label : c.name, isEdited(row, c.name) ? h('span', { class: 'dot', title: 'Changed' }) : null),
@@ -461,6 +476,38 @@ function addCourse() {
   banner('warn', 'New course added in row ' + row + '. Fill in at least id, title, code, credits, teaching language, official URL and one skill rating, then save.');
 }
 
+function viewSkills() {
+  const rows = allRows();
+  const changedMark = (on) => (on ? h('span', { class: 'dot', title: 'Changed' }) : null);
+  const macroChanged = edits.macroSkill !== null;
+  return h('div', {},
+    h('p', { class: 'muted' }, 'The skill areas students pick as goals in the questionnaire and that every course is rated on. ',
+      'Names and descriptions are shown in the app. The id links a skill to its w_<id> rating column and to persona goals, so it stays fixed here. ',
+      'To add or remove a skill, edit the Taxonomy and Courses sheets in Excel (see the note at the bottom of the Taxonomy sheet).'),
+    h('div', { class: 'panel' },
+      h('div', { class: 'field wide' }, h('label', {}, 'Overall skill area', changedMark(macroChanged)),
+        h('input', { value: macroSkill(), class: macroChanged ? 'changed' : '', oninput: (e) => {
+          edits.macroSkill = e.target.value === S.macroSkill ? null : e.target.value;
+          e.target.classList.toggle('changed', edits.macroSkill !== null);
+          updateStatus();
+        } }))),
+    h('div', { class: 'cards', style: 'margin-top:14px' }, skills().map((t) => {
+      const e = edits.taxonomy[t.id] || {};
+      const strong = rows.filter((r) => Number(val(r, 'w_' + t.id) || 0) >= 2).length;
+      const field = (key, label, tagName) => h('div', { class: 'field wide', style: 'margin-top:8px' }, h('label', {}, label, changedMark(key in e)),
+        h(tagName, { value: t[key] || '', rows: 2, class: key in e ? 'changed' : '', oninput: (ev) => {
+          setSkill(t.id, key, ev.target.value);
+          ev.target.classList.toggle('changed', key in (edits.taxonomy[t.id] || {}));
+        } }));
+      return h('div', { class: 'panel' },
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('code', {}, t.id),
+          h('span', { class: 'muted', title: 'Courses rated 2 or 3 on this skill' }, `${strong} course${strong === 1 ? '' : 's'} build this strongly`)),
+        field('label', 'Name', 'input'),
+        field('description', 'Description (hint under the goal in the questionnaire)', 'textarea'),
+        Object.keys(e).length ? h('button', { class: 'btn small', style: 'margin-top:8px', onclick: () => { delete edits.taxonomy[t.id]; render(); } }, 'Undo') : null);
+    })));
+}
+
 function viewRatings() {
   const skillCols = cols().filter((c) => c.group === 'ratings');
   const rows = allRows();
@@ -468,7 +515,7 @@ function viewRatings() {
   const table = h('table', { class: 'matrix' },
     h('thead', {}, h('tr', {},
       h('th', {}, 'Course'), h('th', {}, 'Lvl'),
-      skillCols.map((c) => h('th', { title: c.name }, h('div', { class: 'rot' }, (S.taxonomy.find((t) => 'w_' + t.id === c.name) || {}).label || c.name))),
+      skillCols.map((c) => h('th', { title: c.name }, h('div', { class: 'rot' }, (skillById(c.name.slice(2)) || {}).label || c.name))),
       h('th', {}, 'Level'), h('th', {}, 'Threshold'), h('th', {}, 'Access'), h('th', {}, 'Review'))),
     h('tbody', {}, rows.map((row) => h('tr', {},
       h('td', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); selectedRow = row; tab = 'courses'; render(); } }, courseLabel(row)),
@@ -534,7 +581,7 @@ function viewPersonas() {
         h('div', { class: 'field' }, h('label', {}, 'strictAccess'), selectEl(['false', 'true'], String(!!p.answers.strictAccess), (v) => set(p, 'strictAccess', v === 'true'))),
       ),
       h('h3', {}, `Goals (${Object.keys(goals).length} of max 3)`),
-      h('div', { class: 'goals' }, S.taxonomy.map((t) => [
+      h('div', { class: 'goals' }, skills().map((t) => [
         h('span', {}, t.label),
         selectEl(['', 'high', 'medium'], goals[t.id] || '', (v) => {
           const g = { ...(p.answers.goals || {}) };

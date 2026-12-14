@@ -89,7 +89,7 @@ describe('engine basics', () => {
   test('explanations come from real factors', () => {
     const item = run(base).groups.flatMap((g) => g.items)[0];
     expect(item.why.length).toBeGreaterThan(0);
-    expect(item.why[0]).toMatch(/Fashion & collection design/);
+    expect(item.why[0]).toContain(taxonomy.find((t) => t.id === 'fashion_design')!.label);
   });
 
   test('deterministic', () => {

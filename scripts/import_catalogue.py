@@ -17,7 +17,9 @@ MACRO_SKILL = 'Fashion design and the fashion system'
 def build(wb):
     """Turn an openpyxl workbook into the catalogue dict the app reads. Also used by admin/server.py."""
     cfg = {r[0]: r[1] for r in wb['Config'].iter_rows(min_row=2, values_only=True) if r[0] and r[1] is not None}
-    tax = [dict(id=r[2], label=r[3], description=r[4]) for r in wb['Taxonomy'].iter_rows(min_row=2, values_only=True) if r[2]]
+    tax_rows = [r for r in wb['Taxonomy'].iter_rows(min_row=2, values_only=True) if r[2]]
+    tax = [dict(id=r[2], label=r[3], description=r[4]) for r in tax_rows]
+    macro = next((r[1] for r in tax_rows if r[1]), None) or MACRO_SKILL
 
     ws = wb['Courses']
     head = [c.value for c in ws[1]]
@@ -57,7 +59,7 @@ def build(wb):
             prerequisitesText=r.get('prerequisites_text') or None,
             shortDescription=r.get('short_description') or '',
             learningOutcomes=lines(r.get('learning_outcomes')),
-            assessment=r.get('assessment') or None, software=r.get('software') or None,
+            assessment=r.get('assessment') or None,
             officialUrl=r.get('official_url'), syllabusUrl=r.get('syllabus_url') or None,
             skillWeights={t['id']: int(r.get(f"w_{t['id']}") or 0) for t in tax},
             level=r.get('level'), technicalThreshold=r.get('technical_threshold'), access=r.get('access'),
@@ -65,7 +67,7 @@ def build(wb):
             buildsOn=split(r.get('builds_on')), tags=split(r.get('tags')), notes=r.get('notes') or None,
             academicYear=r.get('academic_year'), retrievedOn=str(r.get('retrieved_on') or ''),
         ))
-    return dict(macroSkill=MACRO_SKILL, taxonomy=tax, courses=courses)
+    return dict(macroSkill=macro, taxonomy=tax, courses=courses)
 
 
 def write(catalogue, out=OUT):

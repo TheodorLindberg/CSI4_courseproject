@@ -38,14 +38,14 @@ LOCK = threading.Lock()
 
 REVIEW_COLUMNS = ['review_status', 'reviewed_by', 'reviewed_on', 'review_comment']
 REVIEW_STATUSES = ['todo', 'needs_changes', 'reviewed']
-NUMERIC = re.compile(r'^(credits|programme_year|max_students|level|technical_threshold|hours_.*|w_.*)$')
+NUMERIC = re.compile(r'^(credits|programme_year|level|technical_threshold|hours_.*|w_.*)$')
 BOOLEAN = {'is_sample', 'exam_in_english_possible'}
 LONG_TEXT = {'short_description', 'learning_outcomes', 'assessment', 'prerequisites_text', 'notes', 'modules',
-             'review_comment', 'english_support', 'software', 'sdgs', 'lecturers', 'innovative_teaching'}
+             'review_comment', 'english_support', 'lecturers', 'innovative_teaching'}
 FACT_COLUMNS = ['title', 'code', 'degree_level', 'school', 'programme', 'track', 'programme_year', 'semester', 'campus',
                 'credits', 'course_type', 'format', 'innovative_teaching', 'lecturers', 'modules', 'teaching_language',
                 'exam_in_english_possible', 'english_support', 'prerequisites_text', 'short_description',
-                'learning_outcomes', 'assessment', 'software', 'sdgs', 'max_students']
+                'learning_outcomes', 'assessment']
 RATING_COLUMNS = ['level', 'technical_threshold', 'access', 'builds_on', 'target_audience', 'tags', 'notes']
 PROVENANCE = ['official_url', 'syllabus_url', 'academic_year', 'retrieved_on']
 PERSONA_ENUMS = {
@@ -200,7 +200,19 @@ def coerce(name, raw):
 
 
 def apply_edits(wb, edits):
-    """edits = {"courses": {row: {col: value}}, "verification": {row: {field: status}}}. Rows may be new."""
+    """edits = {"courses": {row: {col: value}}, "verification": {row: {field: status}},
+    "taxonomy": {sub_skill_id: {"label": ..., "description": ...}}, "macroSkill": label}. Course rows may be new."""
+    ts = wb['Taxonomy']
+    tax_rows = {ts.cell(r, 3).value: r for r in range(2, ts.max_row + 1) if ts.cell(r, 3).value}
+    for sid, values in (edits.get('taxonomy') or {}).items():
+        if sid not in tax_rows:
+            raise ValueError(f'Unknown skill {sid}')
+        for key, c in (('label', 4), ('description', 5)):
+            if key in values:
+                ts.cell(tax_rows[sid], c).value = (values[key] or '').strip() or None
+    if edits.get('macroSkill') is not None:
+        for r in tax_rows.values():
+            ts.cell(r, 2).value = edits['macroSkill'].strip() or None
     ws = wb['Courses']
     col = {h: i + 1 for i, h in enumerate(headers(ws)) if h}
     vs = wb['Verification']
@@ -235,6 +247,16 @@ def next_empty_row(wb):
 def validate(catalogue, personas):
     errors = []
     skills = {t['id'] for t in catalogue['taxonomy']}
+    if not (catalogue.get('macroSkill') or '').strip():
+        errors.append('Skills: the overall skill area needs a name')
+    labels = [(t['label'] or '').strip().lower() for t in catalogue['taxonomy']]
+    for t in catalogue['taxonomy']:
+        if not (t['label'] or '').strip():
+            errors.append(f"Skill {t['id']}: give it a name")
+        elif labels.count(t['label'].strip().lower()) > 1:
+            errors.append(f"Skill {t['id']}: another skill has the same name \"{t['label']}\"")
+        if not (t['description'] or '').strip():
+            errors.append(f"Skill {t['id']}: give it a description (shown in the questionnaire)")
     ids = [c['id'] for c in catalogue['courses']]
     seen = set()
     for c in catalogue['courses']:
@@ -314,7 +336,7 @@ class App:
             computed=computed, verificationFields=vfields,
             verification={r['row']: vdata.get(r['row'], {}) for r in rows},
             verificationOptions=[v for v in (wb['Lists'][f'I{r}'].value for r in range(2, 10)) if v],
-            taxonomy=catalogue['taxonomy'], personas=json.loads(PERSONAS.read_text()),
+            taxonomy=catalogue['taxonomy'], macroSkill=catalogue['macroSkill'], personas=json.loads(PERSONAS.read_text()),
             personaEnums=PERSONA_ENUMS, reviewStatuses=REVIEW_STATUSES, nextRow=next_empty_row(wb),
             excelOpen=(self.xlsx.parent / ('~$' + self.xlsx.name)).exists(),
             errors=validate(catalogue, json.loads(PERSONAS.read_text())),
@@ -350,7 +372,7 @@ class App:
         errors = validate(catalogue, persona_list)
         if errors:
             return dict(ok=False, errors=errors)
-        if edits.get('courses') or edits.get('verification'):
+        if edits.get('courses') or edits.get('verification') or edits.get('taxonomy') or edits.get('macroSkill') is not None:
             backup(self.xlsx, self.backup_dir, 'before-save')
             wb.save(self.xlsx)
         import_catalogue.write(catalogue)
