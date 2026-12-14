@@ -17,3 +17,9 @@ Choices made where the brief or our original prompt was ambiguous.
    verification and config in one file.
 6. **"My plan" kept** from the first prototype as a lightweight way to bookmark courses (in memory only).
 7. **Light mode only** for now (`userInterfaceStyle: light`). Dark mode is a to-do.
+8. **Catalogue extended to 20 courses** (2026-12-14): 5 more BSc courses (pattern making, a second design studio, visual
+   elements, curves and surfaces, art history) and 5 more MSc courses (trends research, accessory design, Fashion Tech,
+   technologies for the fashion product, design management), from the team's updated list.
+9. **Workload from credits when hours are missing.** If a course has no published hours split, the import script estimates
+   total hours as credits × 25 so the workload filter still works. Its practical orientation stays unknown, and the format
+   factor then gives the neutral 0.5.

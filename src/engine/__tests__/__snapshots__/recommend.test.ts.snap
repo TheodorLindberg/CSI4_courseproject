@@ -11,6 +11,13 @@ exports[`demo personas aiko snapshot 1`] = `
     "fashion-design-studio",
     "digital-fashion-experience-design",
     "fashion-craft",
+    "pattern-making-garment-construction",
+    "fashion-design-studio-2",
+    "visual-elements-design-studio",
+    "curves-surfaces-design",
+    "art-arts-history-design",
+    "accessory-design-studio",
+    "fashion-tech",
   ],
   "groups": [
     {
@@ -20,7 +27,10 @@ exports[`demo personas aiko snapshot 1`] = `
     {
       "id": "deeper",
       "items": [
+        "design-management-fashion 0.528",
+        "trends-research-design-directions 0.528",
         "design-for-branding-strategies 0.417",
+        "technologies-fashion-product 0.361",
       ],
     },
     {
@@ -44,11 +54,17 @@ exports[`demo personas giulia snapshot 1`] = `
     "fashion-design-studio",
     "fashion-retail-experience",
     "fashion-craft",
+    "pattern-making-garment-construction",
+    "art-arts-history-design",
+    "accessory-design-studio",
+    "fashion-tech",
   ],
   "groups": [
     {
       "id": "start",
       "items": [
+        "visual-elements-design-studio 0.528",
+        "curves-surfaces-design 0.436",
         "sociology-for-fashion 0.436",
         "fashion-design-laboratory-1 0.361",
       ],
@@ -58,6 +74,9 @@ exports[`demo personas giulia snapshot 1`] = `
       "items": [
         "design-for-branding-strategies 0.758",
         "digital-fashion-experience-design 0.714",
+        "design-management-fashion 0.647",
+        "trends-research-design-directions 0.536",
+        "technologies-fashion-product 0.481",
       ],
     },
     {
@@ -65,6 +84,7 @@ exports[`demo personas giulia snapshot 1`] = `
       "items": [
         "portfolio-digital-branding 0.814",
         "digital-modelling-knitwear 0.592",
+        "fashion-design-studio-2 0.517",
       ],
     },
     {
@@ -84,11 +104,18 @@ exports[`demo personas marco snapshot 1`] = `
     "digital-modelling-knitwear",
     "digital-fashion-experience-design",
     "design-for-branding-strategies",
+    "visual-elements-design-studio",
+    "curves-surfaces-design",
+    "art-arts-history-design",
+    "trends-research-design-directions",
+    "technologies-fashion-product",
+    "design-management-fashion",
   ],
   "groups": [
     {
       "id": "start",
       "items": [
+        "pattern-making-garment-construction 0.758",
         "fashion-design-laboratory-1 0.592",
       ],
     },
@@ -100,6 +127,7 @@ exports[`demo personas marco snapshot 1`] = `
       "id": "apply",
       "items": [
         "fashion-retail-experience 0.483",
+        "fashion-design-studio-2 0.408",
       ],
     },
     {
@@ -107,6 +135,8 @@ exports[`demo personas marco snapshot 1`] = `
       "items": [
         "fashion-craft 0.8",
         "fashion-design-studio 0.733",
+        "accessory-design-studio 0.65",
+        "fashion-tech 0.55",
       ],
     },
   ],

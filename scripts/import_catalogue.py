@@ -32,6 +32,9 @@ for row in ws.iter_rows(min_row=2, values_only=True):
         continue
     h = {k: num(r.get(f'hours_{k}')) for k in ['lecture', 'interactive', 'assessed', 'lab', 'project', 'supervised_total', 'self_study']}
     total = (h['supervised_total'] or 0) + (h['self_study'] or 0) or None
+    if total is None and num(r.get('credits')):
+        # No hours published (e.g. syllabus missing): estimate the workload from credits so the workload filter still works.
+        total = num(r.get('credits')) * cfg.get('hours_per_cfu', 25)
     share = None
     if h['supervised_total']:
         share = round(((h['lab'] or 0) + (h['project'] or 0) + (h['interactive'] or 0)) / h['supervised_total'], 2)

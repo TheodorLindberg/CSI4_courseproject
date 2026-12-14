@@ -46,10 +46,13 @@ factor as value × weight = contribution.
 
 ## Worked example – Aiko (MSc Management exchange student, English only, medium time)
 Goals: retail_experience high, fashion_culture medium. Inferred level 1 (MSc with no design experience). Technical level 0.
-- All 5 Italian-taught BSc courses fail the language filter. Fashion Craft and Fashion Design Studio have no weight on her
-  goals, and Digital Fashion Experience Design has none either, so all three are excluded for relevance.
+- All 10 Italian-taught BSc courses fail the language filter. Five MSc studios (Fashion Design Studio, Digital Fashion
+  Experience Design, Accessory Design Studio, Fashion Craft, Fashion Tech) have no weight on her goals and are excluded for relevance.
 - **Fashion Retail Experience**: skillMatch = (2·3 + 1·0) / (2·3 + 1·3) = 0.67. levelFit = 1 − |2−1|/2 = 0.5.
   formatFit = 0.5 (no preference). Workload is heavy against her medium time, one class off, so workloadFit = 0.5.
   Total = 0.333 + 0.1 + 0.075 + 0.075 = **0.58**. Its threshold is 1 and hers is 0, so it goes to **Later**, with
   "Take Design for Branding Strategies first" (from builds_on).
-- **Design for Branding Strategies**: skillMatch = (2·1 + 1·1) / 9 = 0.33, total **0.42**. Level 2 and theory, so **Go deeper**.
+- **Design Management for Fashion**: skillMatch = (2·2 + 1·1) / 9 = 0.56. levelFit 0.5, formatFit 0.5, light workload against medium
+  time, so workloadFit 0.5. Total = 0.278 + 0.1 + 0.075 + 0.075 = **0.53**. Level 2 and theory, so **Go deeper**.
+- **Trends Research and Design Directions** also scores **0.53** (retail 1, culture 3), followed by **Design for Branding
+  Strategies** (0.42) and **Technologies for the Fashion Product** (0.36), all in **Go deeper**.

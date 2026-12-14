@@ -68,13 +68,15 @@ export default function CourseDetail() {
               </View>
             ))}
           <Text style={styles.small}>
-            {h.supervisedTotal} h in class + {h.selfStudy} h self-study = {h.total} h total
+            {h.supervisedTotal != null
+              ? `${h.supervisedTotal} h in class + ${h.selfStudy ?? 0} h self-study = ${h.total} h total`
+              : `The hours split is not published yet. About ${h.total ?? '?'} h in total, estimated from the credits (1 CFU ≈ 25 h).`}
           </Text>
         </View>
 
         <View style={styles.card}>
           <Text style={styles.section}>About this course</Text>
-          <Text style={styles.desc}>{course.shortDescription}</Text>
+          <Text style={styles.desc}>{course.shortDescription || 'No description or syllabus published for this year yet. Check the official course page.'}</Text>
           {course.learningOutcomes.length > 0 && (
             <>
               <Text style={[styles.section, { marginTop: 4 }]}>Learning outcomes</Text>
@@ -114,8 +116,11 @@ export default function CourseDetail() {
               </View>
             ))}
           <Text style={styles.small}>
-            Level {course.level}/3 · {course.practicalOrientation ? ORIENTATION_LABEL[course.practicalOrientation] : '–'} (
-            {Math.round((course.practicalShare ?? 0) * 100)}% practical) · {course.workloadClass} workload
+            Level {course.level}/3 ·{' '}
+            {course.practicalOrientation && course.practicalShare != null
+              ? `${ORIENTATION_LABEL[course.practicalOrientation]} (${Math.round(course.practicalShare * 100)}% practical)`
+              : 'practical share unknown'}{' '}
+            · {course.workloadClass} workload
           </Text>
           {course.notes && <Text style={styles.desc}>{course.notes}</Text>}
         </View>
