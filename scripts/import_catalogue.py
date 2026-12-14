@@ -1,7 +1,7 @@
 """Convert the team spreadsheet into src/data/courses.json for the app.
 
 Usage (from the course-picker folder):
-    python3 scripts/import_catalogue.py ../fashion-course-catalogue.xlsx
+    python3 scripts/import_catalogue.py fashion-course-catalogue.xlsx
 
 Reads the Courses, Taxonomy and Config sheets. Formula columns are recomputed
 here (openpyxl cannot read Excel's cached results reliably), using Config thresholds.
@@ -76,7 +76,7 @@ def write(catalogue, out=OUT):
 
 
 if __name__ == '__main__':
-    src = Path(sys.argv[1] if len(sys.argv) > 1 else '../fashion-course-catalogue.xlsx')
+    src = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / 'fashion-course-catalogue.xlsx'
     catalogue = build(load_workbook(src))
     write(catalogue)
     print(f"Wrote {len(catalogue['courses'])} courses and {len(catalogue['taxonomy'])} sub-skills to {OUT}")

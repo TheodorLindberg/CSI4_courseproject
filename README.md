@@ -84,11 +84,11 @@ Privacy: no backend, no login, no analytics. Answers and bookmarks live in the a
 There is no database and no server. The data lives in files and is bundled into the app when it is built.
 
 ```
-../fashion-course-catalogue.xlsx  ──npm run data:import──▶  src/data/courses.json  ──build──▶  app (phone / web)
+fashion-course-catalogue.xlsx  ──npm run data:import──▶  src/data/courses.json  ──build──▶  app (phone / web)
    master copy, you edit this        scripts/import_catalogue.py   generated, don't edit     read-only copy inside
 ```
 
-1. **The spreadsheet** `../fashion-course-catalogue.xlsx` (one folder above this project) is the master copy.
+1. **The spreadsheet** `fashion-course-catalogue.xlsx` (in the project root) is the master copy.
    - **Courses:** one row per course. Blue columns = verified official facts, orange = team interpretations
      (skill weights, level, threshold, access), grey = formulas (total hours, practical share, workload class).
    - **Taxonomy:** the 7 sub-skills. **Config:** thresholds for workload and practical orientation.
@@ -201,10 +201,10 @@ Management MSc, English only, no design experience, medium time. Goals: retail (
 
 ## Data workflow
 
-1. Edit or add courses in the **Courses** sheet of `../fashion-course-catalogue.xlsx`.
+1. Edit or add courses in the **Courses** sheet of `fashion-course-catalogue.xlsx`.
 2. Add the source URLs to **Sources** and mark fields in **Verification**.
 3. `npm run data:import` regenerates `src/data/courses.json` (needs Python 3 + `pip install openpyxl`; if `python3` on your
-   machine lacks openpyxl, run the script with a Python that has it, e.g. `~/miniforge3/bin/python3 scripts/import_catalogue.py ../fashion-course-catalogue.xlsx`).
+   machine lacks openpyxl, run the script with a Python that has it, e.g. `~/miniforge3/bin/python3 scripts/import_catalogue.py fashion-course-catalogue.xlsx`).
 4. `npm run data:validate` checks the JSON against the schema, sub-skill ids and `builds_on` references.
 5. Restart `npx expo start`, or run `npm run build:web` and re-upload `dist/`.
 
@@ -233,7 +233,7 @@ npm run review            # = python3 admin/server.py, then open http://localhos
 | **Preview & checks** | Runs the app's real recommender on your **unsaved** edits and shows each persona's playlist, with ▲▼ / NEW marking changes from the saved data. "Run all checks" runs the test suite on the saved files. |
 
 **Saving** (button or Cmd/Ctrl+S) validates the data first (same rules as the app's schema), then:
-1. copies the spreadsheet to `../catalogue-backups/` (the 30 most recent are kept);
+1. copies the spreadsheet to `catalogue-backups/` (the 30 most recent are kept; the folder is not committed to git);
 2. writes the changed cells into `fashion-course-catalogue.xlsx`, never touching formulas, dropdowns or formatting;
 3. regenerates `src/data/courses.json` and writes `src/data/personas.json`.
 
@@ -271,6 +271,8 @@ src/
   data/                  courses.json (generated), personas.json, schema.ts + validation test
   lib/                   data loading, in-memory store, helpers
 admin/                   review tool: server.py (Python), index.html, preview.mjs
+fashion-course-catalogue.xlsx  master course data (edit here or in the review tool)
+catalogue-backups/       review-tool backups (not in git)
 scripts/
   import_catalogue.py    spreadsheet → courses.json
   build_web.sh           web build for static hosting

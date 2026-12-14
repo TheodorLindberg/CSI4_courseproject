@@ -2,7 +2,7 @@
 the review status of each course and the demo personas.
 
     python3 admin/server.py                # then open http://localhost:8787
-    python3 admin/server.py --port 9000 --xlsx ../fashion-course-catalogue.xlsx
+    python3 admin/server.py --port 9000 --xlsx fashion-course-catalogue.xlsx
 
 The spreadsheet stays the source of truth. Saving writes the edited cells into the .xlsx (formulas, dropdowns and
 formatting are kept), keeps a timestamped backup, regenerates src/data/courses.json and writes src/data/personas.json.
@@ -463,7 +463,7 @@ def make_handler(app):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--xlsx', default=str(ROOT.parent / 'fashion-course-catalogue.xlsx'))
+    ap.add_argument('--xlsx', default=str(ROOT / 'fashion-course-catalogue.xlsx'))
     ap.add_argument('--port', type=int, default=8787)
     ap.add_argument('--host', default='127.0.0.1', help='127.0.0.1 = only this computer (default)')
     args = ap.parse_args()
