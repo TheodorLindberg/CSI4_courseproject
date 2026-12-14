@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course Review Tool</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #fff; --ink: #111827; --muted: #6b7280; --line: #e5e7eb; --accent: #111827;
+    --fact: #eff6ff; --fact-line: #bfdbfe; --interp: #fffbeb; --interp-line: #fde68a; --calc: #f3f4f6;
+    --changed: #fef3c7; --ok: #15803d; --warn: #b45309; --bad: #b91c1c;
+    --w0: #f3f4f6; --w1: #dbeafe; --w2: #93c5fd; --w3: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; }
+  header h1 { font-size: 16px; margin: 0 8px 0 0; }
+  nav { display: flex; gap: 4px; flex-wrap: wrap; }
+  nav button { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; font: inherit; color: var(--muted); cursor: pointer; }
+  nav button.on { background: var(--ink); color: #fff; }
+  .spacer { flex: 1; }
+  .btn { border: 1px solid var(--ink); background: var(--panel); color: var(--ink); padding: 7px 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn.small { padding: 3px 9px; font-size: 12px; font-weight: 500; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--calc); color: var(--muted); white-space: nowrap; }
+  .pill.todo { background: #f3f4f6; color: #4b5563; }
+  .pill.needs_changes { background: #fee2e2; color: var(--bad); }
+  .pill.reviewed { background: #dcfce7; color: var(--ok); }
+  .status { font-size: 13px; color: var(--muted); }
+  .status.dirty { color: var(--warn); font-weight: 600; }
+  main { padding: 16px; max-width: 1500px; margin: 0 auto; }
+  .banner { padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; }
+  .banner.err { background: #fef2f2; border: 1px solid #fecaca; color: var(--bad); }
+  .banner.ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: var(--ok); }
+  .banner.warn { background: #fffbeb; border: 1px solid #fde68a; color: var(--warn); }
+  .banner ul { margin: 6px 0 0; padding-left: 18px; }
+  .layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .list { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow: auto; padding: 8px; }
+  .list input, .list select { width: 100%; margin-bottom: 6px; }
+  .item { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; }
+  .item:hover { background: var(--bg); }
+  .item.on { background: var(--ink); color: #fff; }
+  .item.on .sub { color: #d1d5db; }
+  .item .sub { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); display: inline-block; }
+  input, select, textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; background: #fff; color: var(--ink); width: 100%; }
+  textarea { min-height: 70px; resize: vertical; }
+  .changed { background: var(--changed) !important; border-color: #f59e0b !important; }
+  h2 { font-size: 18px; margin: 0 0 4px; }
+  h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 8px; }
+  .section { border-radius: 10px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--line); }
+  .section.facts, .section.hours, .section.identity { background: var(--fact); border-color: var(--fact-line); }
+  .section.interpretation, .section.ratings { background: var(--interp); border-color: var(--interp-line); }
+  .section.calculated { background: var(--calc); }
+  .section.review { background: #f0fdf4; border-color: #bbf7d0; }
+  .section > .title { font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+  .section > .title small { font-weight: 400; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .field { display: grid; gap: 3px; }
+  .field.wide { grid-column: 1 / -1; }
+  .field label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  .field label select { width: auto; padding: 1px 4px; font-size: 11px; }
+  .ver-verified { color: var(--ok); } .ver-not_found { color: var(--bad); } .ver-interpreted { color: var(--warn); }
+  .ro { padding: 6px 8px; border-radius: 7px; background: #fff; border: 1px dashed var(--line); min-height: 32px; }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 12px; }
+  .links a { color: #1d4ed8; }
+  .weights { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .wpick { display: flex; gap: 3px; }
+  .wpick button { flex: 1; border: 1px solid var(--line); border-radius: 6px; padding: 4px 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .w0 { background: var(--w0); color: #9ca3af; } .w1 { background: var(--w1); color: #1e3a8a; } .w2 { background: var(--w2); color: #1e3a8a; } .w3 { background: var(--w3); color: #fff; }
+  .wpick button.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .wpick button:not(.sel) { opacity: .45; }
+  table { border-collapse: collapse; width: 100%; background: var(--panel); }
+  th, td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; position: sticky; top: 58px; background: var(--panel); z-index: 1; }
+  .matrix td.w { text-align: center; padding: 3px; }
+  .matrix select { width: 54px; text-align: center; font-weight: 700; padding: 4px; }
+  .matrix .rot { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 140px; }
+  .scroll { overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+  .goals { display: grid; grid-template-columns: 1fr 110px; gap: 4px 8px; align-items: center; }
+  .group { margin: 8px 0 4px; font-weight: 700; }
+  .pl { padding: 6px 8px; border-radius: 8px; background: var(--bg); margin-bottom: 4px; }
+  .pl .why { font-size: 12px; color: var(--muted); }
+  .delta { font-size: 11px; font-weight: 700; margin-left: 6px; }
+  .up { color: var(--ok); } .down { color: var(--bad); } .new { color: #1d4ed8; }
+  pre { white-space: pre-wrap; background: #0b1020; color: #e5e7eb; padding: 12px; border-radius: 10px; max-height: 60vh; overflow: auto; font-size: 12px; }
+  .progress { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; display: flex; }
+  .progress span { display: block; height: 100%; }
+  .muted { color: var(--muted); }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } .list { position: static; max-height: 320px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Course Review Tool</h1>
+  <nav id="tabs"></nav>
+  <span class="spacer"></span>
+  <span id="status" class="status"></span>
+  <button class="btn" id="discard">Discard</button>
+  <button class="btn" id="previewBtn">Preview playlists</button>
+  <button class="btn primary" id="save">Save to disk</button>
+</header>
+<main>
+  <div id="banners"></div>
+  <div id="view"></div>
+</main>
+
+<script>
+'use strict';
+// ------------------------------------------------------------------ state
+let S = null;                 // server state
+let edits = { courses: {}, verification: {} };
+let personas = null;          // working copy
+let personasDirty = false;
+let newRows = [];             // rows added in this session
+let tab = 'courses';
+let selectedRow = null;
+let filter = { q: '', level: '', review: '' };
+let banners = [];
+let preview = null;
+let checks = null;
+
+const GROUP_TITLES = {
+  identity: ['Identity', 'Course id used by the app'],
+  facts: ['Official facts', 'From the Polimi course page and syllabus. Mark how each was verified.'],
+  hours: ['Hours (official)', 'From the syllabus "Learning format" table'],
+  ratings: ['Skill ratings (team interpretation)', '0 = not covered, 1 = touches on, 2 = builds, 3 = core focus'],
+  interpretation: ['Other team interpretations', 'Level, readiness threshold, access, prerequisites in this catalogue'],
+  calculated: ['Calculated', 'Recomputed from the hours on import'],
+  provenance: ['Provenance', 'Sources and retrieval date'],
+  review: ['Manual review', 'Who checked this course, and what still needs fixing'],
+};
+const HELP = {
+  level: '1 intro · 2 intermediate · 3 advanced',
+  technical_threshold: '0 none · 1 basic design/digital skills · 2 studio + pattern/3D skills',
+  access: 'Who can enrol (unverified if no official source)',
+  builds_on: 'Course ids separated by ;',
+  tags: 'Separated by ;',
+  modules: 'Separated by ;',
+  learning_outcomes: 'One per line',
+};
+
+// ------------------------------------------------------------------ helpers
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid.nodeType ? kid : String(kid));
+  return el;
+}
+const cols = () => S.columns;
+const col = (name) => S.columns.find((c) => c.name === name);
+const original = (row, name) => {
+  const r = S.courses.find((c) => c.row === row);
+  return r ? r.values[name] : undefined;
+};
+const isEdited = (row, name) => edits.courses[row] && name in edits.courses[row];
+function val(row, name) {
+  if (isEdited(row, name)) return edits.courses[row][name];
+  const v = original(row, name);
+  return v == null ? '' : v;
+}
+const str = (v) => (v === true ? 'TRUE' : v === false ? 'FALSE' : v == null ? '' : String(v));
+function setVal(row, name, v) {
+  edits.courses[row] = edits.courses[row] || {};
+  if (str(v) === str(original(row, name)) && !newRows.includes(row)) delete edits.courses[row][name];
+  else edits.courses[row][name] = v;
+  if (!Object.keys(edits.courses[row]).length) delete edits.courses[row];
+  updateStatus();
+}
+function verVal(row, f) {
+  const e = edits.verification[row];
+  if (e && f in e) return e[f] || '';
+  return (S.verification[row] || {})[f] || '';
+}
+function setVer(row, f, v) {
+  edits.verification[row] = edits.verification[row] || {};
+  if ((v || '') === ((S.verification[row] || {})[f] || '')) delete edits.verification[row][f];
+  else edits.verification[row][f] = v;
+  if (!Object.keys(edits.verification[row]).length) delete edits.verification[row];
+  updateStatus();
+}
+function allRows() {
+  return [...S.courses.map((c) => c.row), ...newRows];
+}
+function changeCount() {
+  let n = 0;
+  for (const r of Object.values(edits.courses)) n += Object.keys(r).length;
+  for (const r of Object.values(edits.verification)) n += Object.keys(r).length;
+  return n + (personasDirty ? 1 : 0);
+}
+const dirty = () => changeCount() > 0;
+function rowDirty(row) {
+  return !!edits.courses[row] || !!edits.verification[row];
+}
+function reviewOf(row) {
+  return val(row, 'review_status') || 'todo';
+}
+function updateStatus() {
+  const n = changeCount();
+  const el = document.getElementById('status');
+  el.textContent = n ? `${n} unsaved change${n === 1 ? '' : 's'}` : 'All changes saved';
+  el.className = 'status' + (n ? ' dirty' : '');
+  document.getElementById('save').disabled = !n;
+  document.getElementById('discard').disabled = !n;
+}
+function banner(kind, text, list) {
+  banners = [{ kind, text, list }];
+  renderBanners();
+}
+function renderBanners() {
+  const box = document.getElementById('banners');
+  box.replaceChildren(
+    ...banners.map((b) =>
+      h('div', { class: 'banner ' + b.kind }, b.text, b.list && b.list.length ? h('ul', {}, b.list.map((x) => h('li', {}, x))) : null),
+    ),
+  );
+  if (S && S.excelOpen)
+    box.append(h('div', { class: 'banner warn' }, 'The spreadsheet seems to be open in Excel. Close it before saving here, or one save will overwrite the other.'));
+}
+async function api(path, body) {
+  const res = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const data = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+function payloadEdits() {
+  return { courses: edits.courses, verification: edits.verification };
+}
+const today = () => new Date().toISOString().slice(0, 10);
+
+// ------------------------------------------------------------------ load / save
+async function load() {
+  S = await api('/api/state');
+  edits = { courses: {}, verification: {} };
+  personas = structuredClone(S.personas);
+  personasDirty = false;
+  newRows = [];
+  if (!selectedRow || !allRows().includes(selectedRow)) selectedRow = S.courses[0] && S.courses[0].row;
+  banners = S.errors.length ? [{ kind: 'err', text: 'The saved data has problems:', list: S.errors }] : [];
+  render();
+}
+async function save() {
+  const btn = document.getElementById('save');
+  btn.disabled = true;
+  btn.textContent = 'Saving…';
+  try {
+    const res = await api('/api/save', { versions: S.versions, edits: payloadEdits(), personas: personasDirty ? personas : null });
+    if (!res.ok) {
+      banner('err', 'Not saved. Fix these first:', res.errors);
+    } else {
+      S = res.state;
+      edits = { courses: {}, verification: {} };
+      personas = structuredClone(S.personas);
+      personasDirty = false;
+      newRows = [];
+      banner('ok', `Saved at ${new Date().toLocaleTimeString()}. The spreadsheet, src/data/courses.json and personas.json are updated (backup kept). Restart or reload the app to see the changes.`);
+      render();
+    }
+  } catch (e) {
+    banner('err', e.message);
+  } finally {
+    btn.textContent = 'Save to disk';
+    updateStatus();
+  }
+}
+async function runPreview() {
+  tab = 'preview';
+  preview = { loading: true };
+  render();
+  try {
+    preview = await api('/api/preview', { edits: payloadEdits(), personas });
+  } catch (e) {
+    preview = { error: e.message };
+  }
+  render();
+}
+async function runChecks() {
+  checks = { loading: true };
+  render();
+  try {
+    if (dirty()) checks = { ok: false, output: 'You have unsaved changes. The checks run against the files on disk, so save first.' };
+    else checks = await api('/api/check', {});
+  } catch (e) {
+    checks = { ok: false, output: e.message };
+  }
+  render();
+}
+
+// ------------------------------------------------------------------ views
+const TABS = [
+  ['courses', 'Courses'],
+  ['ratings', 'Ratings matrix'],
+  ['review', 'Review progress'],
+  ['personas', 'Personas'],
+  ['preview', 'Preview & checks'],
+];
+function render() {
+  document.getElementById('tabs').replaceChildren(
+    ...TABS.map(([id, label]) => h('button', { class: tab === id ? 'on' : '', onclick: () => { tab = id; render(); } }, label)),
+  );
+  const view = document.getElementById('view');
+  const fn = { courses: viewCourses, ratings: viewRatings, review: viewReview, personas: viewPersonas, preview: viewPreview }[tab];
+  view.replaceChildren(fn());
+  renderBanners();
+  updateStatus();
+}
+
+function courseLabel(row) {
+  return val(row, 'title') || val(row, 'id') || '(new course)';
+}
+function matches(row) {
+  const q = filter.q.trim().toLowerCase();
+  if (q && !['title', 'code', 'id', 'lecturers', 'tags'].some((k) => str(val(row, k)).toLowerCase().includes(q))) return false;
+  if (filter.level && val(row, 'degree_level') !== filter.level) return false;
+  if (filter.review && reviewOf(row) !== filter.review) return false;
+  return true;
+}
+
+function viewCourses() {
+  const rows = allRows().filter(matches);
+  const list = h('div', { class: 'panel list' },
+    h('input', { placeholder: 'Search title, code, lecturer, tag', value: filter.q, oninput: (e) => { filter.q = e.target.value; rerenderList(); } }),
+    h('div', { class: 'row' },
+      selectEl(['', 'BSc', 'MSc'], filter.level, (v) => { filter.level = v; render(); }, { '': 'All levels' }),
+      selectEl(['', ...S.reviewStatuses], filter.review, (v) => { filter.review = v; render(); }, { '': 'Any review status' }),
+    ),
+    h('div', { id: 'courseList' }, listItems(rows)),
+    h('button', { class: 'btn small', style: 'margin-top:8px;width:100%', onclick: addCourse }, '+ Add course'),
+  );
+  return h('div', { class: 'layout' }, list, h('div', { class: 'panel' }, selectedRow ? editor(selectedRow) : h('p', { class: 'muted' }, 'No course selected.')));
+}
+function listItems(rows) {
+  return rows.map((row) =>
+    h('div', { class: 'item' + (row === selectedRow ? ' on' : ''), onclick: () => { selectedRow = row; render(); } },
+      h('div', {}, courseLabel(row)),
+      h('div', { class: 'sub' }, str(val(row, 'code')), '·', str(val(row, 'degree_level')),
+        h('span', { class: 'pill ' + reviewOf(row) }, reviewOf(row).replace('_', ' ')),
+        rowDirty(row) ? h('span', { class: 'dot', title: 'Unsaved changes' }) : null),
+    ),
+  );
+}
+function rerenderList() {
+  document.getElementById('courseList').replaceChildren(...listItems(allRows().filter(matches)));
+}
+function selectEl(options, value, onchange, labels = {}, cls = '') {
+  return h('select', { class: cls, onchange: (e) => onchange(e.target.value) },
+    options.map((o) => h('option', { value: o, selected: str(o) === str(value) }, labels[o] ?? (o === '' ? '—' : o))));
+}
+
+function fieldInput(row, c) {
+  const v = val(row, c.name);
+  const cls = isEdited(row, c.name) ? 'changed' : '';
+  const set = (x) => { setVal(row, c.name, x); markChanged(); };
+  function markChanged() {
+    const el = document.querySelector(`[data-field="${c.name}"]`);
+    if (el) el.classList.toggle('changed', isEdited(row, c.name));
+    rerenderList();
+  }
+  const common = { 'data-field': c.name, class: cls };
+  if (c.kind === 'bool') return selectEl(['', 'TRUE', 'FALSE'], str(v), set, { '': 'not stated' }, cls);
+  if (c.kind === 'select') {
+    const s = selectEl(['', ...c.options], str(v), set, {}, cls);
+    s.dataset.field = c.name;
+    return s;
+  }
+  if (c.kind === 'longtext') return h('textarea', { ...common, rows: c.name === 'learning_outcomes' || c.name === 'short_description' ? 6 : 3, value: str(v), oninput: (e) => set(e.target.value) });
+  return h('input', { ...common, type: c.kind === 'number' ? 'number' : 'text', step: 'any', value: str(v), oninput: (e) => set(e.target.value) });
+}
+
+function editor(row) {
+  const id = val(row, 'id');
+  const comp = S.computed[id] || {};
+  const box = h('div', {});
+  box.append(
+    h('h2', {}, courseLabel(row)),
+    h('div', { class: 'muted' }, `${str(val(row, 'code'))} · ${str(val(row, 'programme'))} · row ${row} in the Courses sheet`),
+    h('div', { class: 'links' },
+      val(row, 'official_url') ? h('a', { href: val(row, 'official_url'), target: '_blank', rel: 'noopener' }, 'Official course page ↗') : null,
+      val(row, 'syllabus_url') ? h('a', { href: val(row, 'syllabus_url'), target: '_blank', rel: 'noopener' }, 'Syllabus ↗') : null,
+      rowDirty(row) ? h('button', { class: 'btn small', onclick: () => { delete edits.courses[row]; delete edits.verification[row]; render(); } }, 'Undo changes to this course') : null,
+    ),
+  );
+  const order = ['review', 'ratings', 'interpretation', 'identity', 'facts', 'hours', 'calculated', 'provenance'];
+  for (const g of order) {
+    const gc = cols().filter((c) => c.group === g);
+    if (!gc.length) continue;
+    const [title, sub] = GROUP_TITLES[g];
+    const sec = h('div', { class: 'section ' + g }, h('div', { class: 'title' }, title, h('small', {}, sub)));
+    if (g === 'ratings') {
+      sec.append(h('div', { class: 'weights' }, gc.map((c) => weightPicker(row, c))));
+    } else if (g === 'calculated') {
+      const map = { hours_total: comp.hours_total, practical_share: comp.practical_share != null ? Math.round(comp.practical_share * 100) + '%' : null,
+        practical_orientation: comp.practical_orientation, workload_class: comp.workload_class };
+      sec.append(h('div', { class: 'grid' }, gc.filter((c) => c.name in map).map((c) =>
+        h('div', { class: 'field' }, h('label', {}, c.name), h('div', { class: 'ro' }, map[c.name] ?? '—')))));
+      sec.append(h('div', { class: 'muted', style: 'font-size:12px;margin-top:6px' }, 'Values shown as last saved. They update after saving.'));
+    } else {
+      sec.append(h('div', { class: 'grid' }, gc.map((c) => fieldBox(row, c))));
+      if (g === 'hours') sec.append(verPicker(row, 'hours', 'Hours verification'));
+    }
+    box.append(sec);
+  }
+  return box;
+}
+function fieldBox(row, c) {
+  const wide = c.kind === 'longtext';
+  const label = h('label', {}, h('span', {}, c.name.replace(/_/g, ' '), HELP[c.name] ? h('span', { class: 'muted' }, ` · ${HELP[c.name]}`) : null));
+  if (S.verificationFields.includes(c.name)) label.append(verSelect(row, c.name));
+  let input = fieldInput(row, c);
+  if (c.name === 'review_status') {
+    input = selectEl(['', ...S.reviewStatuses], val(row, c.name), (v) => {
+      setVal(row, 'review_status', v);
+      if (v === 'reviewed' && !val(row, 'reviewed_on')) setVal(row, 'reviewed_on', today());
+      render();
+    }, { '': 'todo' }, isEdited(row, c.name) ? 'changed' : '');
+  }
+  return h('div', { class: 'field' + (wide ? ' wide' : '') }, label, input);
+}
+function verSelect(row, f) {
+  const v = verVal(row, f);
+  const changed = edits.verification[row] && f in edits.verification[row];
+  return h('select', { class: 'ver-' + v + (changed ? ' changed' : ''), title: 'Verification status', onchange: (e) => { setVer(row, f, e.target.value); render(); } },
+    ['', ...S.verificationOptions].map((o) => h('option', { value: o, selected: o === v }, o || 'not checked')));
+}
+function verPicker(row, f, label) {
+  return h('div', { class: 'row', style: 'margin-top:8px' }, h('span', { class: 'muted' }, label), h('span', { style: 'width:140px' }, verSelect(row, f)));
+}
+function weightPicker(row, c) {
+  const skill = S.taxonomy.find((t) => 'w_' + t.id === c.name);
+  const cur = Number(val(row, c.name) || 0);
+  return h('div', { class: 'field' },
+    h('label', {}, skill ? skill.label : c.name, isEdited(row, c.name) ? h('span', { class: 'dot', title: 'Changed' }) : null),
+    h('div', { class: 'wpick' }, [0, 1, 2, 3].map((w) =>
+      h('button', { class: `w${w}` + (w === cur ? ' sel' : ''), title: ['not covered', 'touches on', 'builds', 'core focus'][w], onclick: () => { setVal(row, c.name, w); render(); } }, w))),
+  );
+}
+function addCourse() {
+  const used = allRows();
+  let row = S.nextRow;
+  while (used.includes(row)) row++;
+  if (!S.nextRow) return banner('err', 'The Courses sheet has no empty prepared rows left. Add rows (with formulas) in Excel first.');
+  newRows.push(row);
+  const defaults = { is_sample: 'FALSE', degree_level: 'MSc', school: 'School of Design', campus: 'Milano Bovisa', format: 'curricular',
+    level: 2, technical_threshold: 0, access: 'unverified', academic_year: '2026/27', retrieved_on: today(), review_status: 'todo' };
+  for (const c of cols()) if (c.group === 'ratings') defaults[c.name] = 0;
+  for (const [k, v] of Object.entries(defaults)) if (col(k)) setVal(row, k, v);
+  selectedRow = row;
+  filter = { q: '', level: '', review: '' };
+  tab = 'courses';
+  render();
+  banner('warn', 'New course added in row ' + row + '. Fill in at least id, title, code, credits, teaching language, official URL and one skill rating, then save.');
+}
+
+function viewRatings() {
+  const skillCols = cols().filter((c) => c.group === 'ratings');
+  const rows = allRows();
+  const coverage = skillCols.map((c) => rows.filter((r) => Number(val(r, c.name) || 0) >= 2).length);
+  const table = h('table', { class: 'matrix' },
+    h('thead', {}, h('tr', {},
+      h('th', {}, 'Course'), h('th', {}, 'Lvl'),
+      skillCols.map((c) => h('th', { title: c.name }, h('div', { class: 'rot' }, (S.taxonomy.find((t) => 'w_' + t.id === c.name) || {}).label || c.name))),
+      h('th', {}, 'Level'), h('th', {}, 'Threshold'), h('th', {}, 'Access'), h('th', {}, 'Review'))),
+    h('tbody', {}, rows.map((row) => h('tr', {},
+      h('td', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); selectedRow = row; tab = 'courses'; render(); } }, courseLabel(row)),
+        rowDirty(row) ? h('span', { class: 'dot', style: 'margin-left:6px' }) : null),
+      h('td', {}, str(val(row, 'degree_level'))),
+      skillCols.map((c) => {
+        const w = Number(val(row, c.name) || 0);
+        return h('td', { class: 'w' }, selectEl(['0', '1', '2', '3'], String(w), (v) => { setVal(row, c.name, Number(v)); render(); }, {}, `w${w}` + (isEdited(row, c.name) ? ' changed' : '')));
+      }),
+      ...['level', 'technical_threshold', 'access'].map((n) => h('td', {}, selectEl(['', ...(col(n).options || [])], str(val(row, n)), (v) => { setVal(row, n, v); render(); }, {}, isEdited(row, n) ? 'changed' : ''))),
+      h('td', {}, h('span', { class: 'pill ' + reviewOf(row) }, reviewOf(row).replace('_', ' '))),
+    ))),
+    h('tfoot', {}, h('tr', {}, h('td', {}, h('b', {}, 'Courses with weight ≥ 2')), h('td', {}),
+      coverage.map((n) => h('td', { class: 'w', style: n <= 1 ? 'color:var(--bad);font-weight:700' : 'font-weight:700' }, n)), h('td', { colspan: 4 }))),
+  );
+  return h('div', {},
+    h('p', { class: 'muted' }, 'Rate how strongly each course builds each sub-skill: 0 not covered · 1 touches on · 2 builds · 3 core focus. Changed cells are highlighted. Use "Preview playlists" to see the effect on the demo students before saving.'),
+    h('div', { class: 'scroll' }, table));
+}
+
+function viewReview() {
+  const rows = allRows();
+  const counts = Object.fromEntries(S.reviewStatuses.map((s) => [s, rows.filter((r) => reviewOf(r) === s).length]));
+  const colors = { todo: '#d1d5db', needs_changes: '#f87171', reviewed: '#22c55e' };
+  const verCount = (row, status) => S.verificationFields.filter((f) => verVal(row, f) === status).length;
+  return h('div', {},
+    h('div', { class: 'panel', style: 'margin-bottom:12px' },
+      h('div', { class: 'row', style: 'justify-content:space-between' },
+        h('b', {}, `${counts.reviewed || 0} of ${rows.length} courses reviewed`),
+        h('span', { class: 'muted' }, S.reviewStatuses.map((s) => `${s.replace('_', ' ')}: ${counts[s]}`).join(' · '))),
+      h('div', { class: 'progress', style: 'margin-top:8px' }, S.reviewStatuses.map((s) => h('span', { style: `width:${(counts[s] / rows.length) * 100}%;background:${colors[s]}` })))),
+    h('div', { class: 'scroll' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['Course', 'Status', 'Reviewed by', 'On', 'Comment', 'Facts verified / interpreted / not found'].map((t) => h('th', {}, t)))),
+      h('tbody', {}, rows.map((row) => h('tr', {},
+        h('td', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); selectedRow = row; tab = 'courses'; render(); } }, courseLabel(row))),
+        h('td', { style: 'width:150px' }, selectEl(['', ...S.reviewStatuses], val(row, 'review_status'), (v) => {
+          setVal(row, 'review_status', v);
+          if (v === 'reviewed' && !val(row, 'reviewed_on')) setVal(row, 'reviewed_on', today());
+          render();
+        }, { '': 'todo' }, isEdited(row, 'review_status') ? 'changed' : '')),
+        h('td', { style: 'width:150px' }, h('input', { value: str(val(row, 'reviewed_by')), class: isEdited(row, 'reviewed_by') ? 'changed' : '', oninput: (e) => setVal(row, 'reviewed_by', e.target.value) })),
+        h('td', { style: 'width:130px' }, h('input', { type: 'date', value: str(val(row, 'reviewed_on')), class: isEdited(row, 'reviewed_on') ? 'changed' : '', onchange: (e) => setVal(row, 'reviewed_on', e.target.value) })),
+        h('td', {}, h('input', { value: str(val(row, 'review_comment')), class: isEdited(row, 'review_comment') ? 'changed' : '', oninput: (e) => setVal(row, 'review_comment', e.target.value) })),
+        h('td', { class: 'muted', style: 'white-space:nowrap' },
+          h('span', { class: 'ver-verified' }, verCount(row, 'verified')), ' / ',
+          h('span', { class: 'ver-interpreted' }, verCount(row, 'interpreted')), ' / ',
+          h('span', { class: 'ver-not_found' }, verCount(row, 'not_found'))),
+      ))))));
+}
+
+function viewPersonas() {
+  const set = (p, k, v) => { p.answers[k] = v; personasDirty = true; updateStatus(); };
+  const cards = personas.map((p, i) => {
+    const goals = p.answers.goals || {};
+    return h('div', { class: 'panel' },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, p.name || '(new persona)'),
+        h('button', { class: 'btn small', onclick: () => { if (confirm(`Remove persona ${p.name}?`)) { personas.splice(i, 1); personasDirty = true; render(); } } }, 'Remove')),
+      h('div', { class: 'grid' },
+        h('div', { class: 'field' }, h('label', {}, 'id'), h('input', { value: p.id, oninput: (e) => { p.id = e.target.value; personasDirty = true; updateStatus(); } })),
+        h('div', { class: 'field' }, h('label', {}, 'name'), h('input', { value: p.name, oninput: (e) => { p.name = e.target.value; personasDirty = true; updateStatus(); } })),
+        h('div', { class: 'field wide' }, h('label', {}, 'summary'), h('textarea', { rows: 2, value: p.summary, oninput: (e) => { p.summary = e.target.value; personasDirty = true; updateStatus(); } })),
+        ...Object.entries(S.personaEnums).map(([k, opts]) => h('div', { class: 'field' }, h('label', {}, k), selectEl(opts, p.answers[k], (v) => set(p, k, v)))),
+        h('div', { class: 'field' }, h('label', {}, 'strictAccess'), selectEl(['false', 'true'], String(!!p.answers.strictAccess), (v) => set(p, 'strictAccess', v === 'true'))),
+      ),
+      h('h3', {}, `Goals (${Object.keys(goals).length} of max 3)`),
+      h('div', { class: 'goals' }, S.taxonomy.map((t) => [
+        h('span', {}, t.label),
+        selectEl(['', 'high', 'medium'], goals[t.id] || '', (v) => {
+          const g = { ...(p.answers.goals || {}) };
+          if (v) g[t.id] = v; else delete g[t.id];
+          p.answers.goals = g;
+          personasDirty = true;
+          render();
+        }, { '': '—' }),
+      ])),
+    );
+  });
+  return h('div', {},
+    h('div', { class: 'row', style: 'margin-bottom:12px' },
+      h('span', { class: 'muted' }, 'Demo students shown on the app\'s home screen. They are also used by the tests: after changing them, save and run the checks, then update the snapshots if the new playlists are intended.'),
+      h('button', { class: 'btn small', onclick: () => {
+        personas.push({ id: 'new-persona', name: 'New persona', summary: '', answers: { goals: {}, school: 'design_other', degreeLevel: 'MSc', designExperience: 'none', digitalSkills: 'none', orientation: 'any', time: 'medium', language: 'it_ok', strictAccess: false } });
+        personasDirty = true; render();
+      } }, '+ Add persona')),
+    h('div', { class: 'cards' }, cards));
+}
+
+function viewPreview() {
+  const wrap = h('div', {});
+  wrap.append(h('div', { class: 'row', style: 'margin-bottom:12px' },
+    h('button', { class: 'btn', onclick: runPreview }, 'Refresh preview'),
+    h('button', { class: 'btn', onclick: runChecks }, 'Run all checks (tests)'),
+    h('span', { class: 'muted' }, 'The preview runs the app\'s real recommender on your unsaved edits. ▲▼ show changes compared with the saved data.')));
+  if (checks) {
+    wrap.append(h('div', { class: 'panel', style: 'margin-bottom:12px' },
+      h('b', {}, checks.loading ? 'Running tests…' : checks.ok ? '✓ All checks passed' : '✗ Checks failed'),
+      !checks.loading && !checks.ok && /snapshot/i.test(checks.output || '') ? h('p', { class: 'muted' }, 'If only the persona snapshots changed and the new playlists look right, update them with `npx jest -u` in the course-picker folder.') : null,
+      checks.output ? h('pre', {}, checks.output) : null));
+  }
+  if (!preview) { wrap.append(h('p', { class: 'muted' }, 'Click "Preview playlists" to see what each demo student would get.')); return wrap; }
+  if (preview.loading) { wrap.append(h('p', {}, 'Computing playlists…')); return wrap; }
+  if (preview.error) { wrap.append(h('div', { class: 'banner err' }, preview.error)); return wrap; }
+  if (preview.errors && preview.errors.length) wrap.append(h('div', { class: 'banner err' }, 'These problems would block saving:', h('ul', {}, preview.errors.map((e) => h('li', {}, e)))));
+  if (preview.current.error) { wrap.append(h('div', { class: 'banner err' }, preview.current.error)); return wrap; }
+  const savedById = Object.fromEntries((preview.saved.error ? [] : preview.saved).map((p) => [p.id, p]));
+  wrap.append(h('div', { class: 'cards' }, preview.current.map((p) => {
+    const before = {};
+    const sp = savedById[p.id];
+    if (sp) for (const g of sp.groups) for (const it of g.items) before[it.id] = { group: g.title, score: it.score };
+    return h('div', { class: 'panel' },
+      h('h2', {}, p.name),
+      p.groups.filter((g) => g.items.length).map((g) => [
+        h('div', { class: 'group' }, g.title),
+        g.items.map((it) => {
+          const b = before[it.id];
+          let delta = null;
+          if (sp && !b) delta = h('span', { class: 'delta new' }, 'NEW');
+          else if (b && b.group !== g.title) delta = h('span', { class: 'delta new' }, `moved from ${b.group}`);
+          else if (b && Math.abs(b.score - it.score) > 0.0005) delta = h('span', { class: 'delta ' + (it.score > b.score ? 'up' : 'down') }, `${it.score > b.score ? '▲' : '▼'} ${b.score.toFixed(2)}`);
+          return h('div', { class: 'pl' }, h('div', {}, h('b', {}, it.score.toFixed(2)), ' ', it.title, delta),
+            h('div', { class: 'why' }, it.why.join(' · ')),
+            it.caveats.length ? h('div', { class: 'why' }, '⚠ ' + it.caveats.join(' · ')) : null);
+        }),
+      ]),
+      h('details', {}, h('summary', { class: 'muted' }, `Excluded (${p.excluded.length})`),
+        p.excluded.map((e) => h('div', { class: 'why' }, `${e.title}: ${e.reasons.join('; ')}`))),
+    );
+  })));
+  return wrap;
+}
+
+// ------------------------------------------------------------------ wiring
+document.getElementById('save').onclick = save;
+document.getElementById('previewBtn').onclick = runPreview;
+document.getElementById('discard').onclick = () => { if (confirm('Discard all unsaved changes?')) load(); };
+window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 's') { e.preventDefault(); if (dirty()) save(); } });
+window.addEventListener('beforeunload', (e) => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+load().catch((e) => banner('err', 'Could not load data: ' + e.message));
+</script>
+</body>
+</html>

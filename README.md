@@ -8,7 +8,7 @@ The student answers six questions. The app shows a grouped playlist (Start here 
 Later), explains every recommendation, lists the courses it left out and why, and links to the official pages.
 The recommendation logic is plain, rule-based TypeScript with no AI or machine learning.
 
-**Contents:** [Run it](#run-it) · [Share it with friends](#share-it-with-friends) · [How the app works](#how-the-app-works) ·
+**Contents:** [Run it](#run-it) · [Share it with friends](#share-it-with-friends) · [Review tool](#review-tool-edit-courses-ratings-and-personas-in-the-browser) · [How the app works](#how-the-app-works) ·
 [Where the course data is stored](#where-the-course-data-is-stored) · [How the questionnaire is used](#how-the-questionnaire-is-used) ·
 [How recommendations are calculated](#how-recommendations-are-calculated) · [Data workflow](#data-workflow) ·
 [Checks](#checks) · [Structure](#structure) · [Known weak points](#known-weak-points)
@@ -214,6 +214,36 @@ The questionnaire, catalogue and coverage chart read the skills from the data, s
 
 ---
 
+## Review tool (edit courses, ratings and personas in the browser)
+
+A small local web app for the team to review and edit the catalogue without opening Excel.
+
+```bash
+npm run review            # = python3 admin/server.py, then open http://localhost:8787
+~/miniforge3/bin/python3 admin/server.py   # if your python3 has no openpyxl
+```
+
+| Tab | What you can do |
+|---|---|
+| **Courses** | Edit every field of a course, grouped as official facts, hours, ratings and other interpretations. Mark each fact as verified / interpreted / not found. Open the official page and syllabus. Add a new course. |
+| **Ratings matrix** | All courses × all skills on one screen (0–3), plus level, technical threshold and access. The bottom row shows coverage per skill. |
+| **Review progress** | Review status per course (todo / needs changes / reviewed), reviewer, date and comment, plus how many facts are verified. |
+| **Personas** | Edit the demo students (answers and 1–3 goals), add or remove them. |
+| **Preview & checks** | Runs the app's real recommender on your **unsaved** edits and shows each persona's playlist, with ▲▼ / NEW marking changes from the saved data. "Run all checks" runs the test suite on the saved files. |
+
+**Saving** (button or Cmd/Ctrl+S) validates the data first (same rules as the app's schema), then:
+1. copies the spreadsheet to `../catalogue-backups/` (the 30 most recent are kept);
+2. writes the changed cells into `fashion-course-catalogue.xlsx`, never touching formulas, dropdowns or formatting;
+3. regenerates `src/data/courses.json` and writes `src/data/personas.json`.
+
+Restart or reload the Expo app to see the changes. If persona playlists change on purpose, update the test snapshots with `npx jest -u`.
+
+Good to know:
+- **Close the spreadsheet in Excel before saving here.** The tool refuses to save if Excel has the file open or if it changed on disk since you loaded the page.
+- The review columns (`review_status`, `reviewed_by`, `reviewed_on`, `review_comment`) were added to the end of the Courses sheet; the app ignores them.
+- The server only listens on this computer (`127.0.0.1`). Use `--host 0.0.0.0` to let teammates on the same network connect; there is no login, so only do that on a trusted network.
+- Needs Python 3 with openpyxl. The playlist preview also needs Node 23.6 or newer.
+
 ## Checks
 
 ```bash
@@ -239,6 +269,7 @@ src/
   engine/                recommender: recommend.ts, config.ts, types.ts + tests
   data/                  courses.json (generated), personas.json, schema.ts + validation test
   lib/                   data loading, in-memory store, helpers
+admin/                   review tool: server.py (Python), index.html, preview.mjs
 scripts/
   import_catalogue.py    spreadsheet → courses.json
   build_web.sh           web build for static hosting

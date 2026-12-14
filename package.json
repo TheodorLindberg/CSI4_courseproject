@@ -37,7 +37,8 @@
     "test": "jest",
     "data:import": "python3 scripts/import_catalogue.py ../fashion-course-catalogue.xlsx",
     "data:validate": "jest src/data",
-    "build:web": "bash scripts/build_web.sh"
+    "build:web": "bash scripts/build_web.sh",
+    "review": "python3 admin/server.py"
   },
   "private": true,
   "jest": {
